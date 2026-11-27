@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embers Foundry</title>
+  <style>
+    @font-face {
+      font-family: "Archivo Wide";
+      src: url("https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2") format("woff2");
+      font-weight: 300 600;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Onest";
+      src: url("https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2") format("woff2");
+      font-weight: 400 500;
+      font-display: swap;
+    }
+
+    :root {
+      --deep: #121110;
+      --dark: #1F1815;
+      --accent: #5D3827;
+      --soft: #C5794B;
+      --light: #EDE3DA;
+      --u: min(calc(100vw / 1440), calc(100vh / 810));
+      --s: calc(100vw / 1440);
+      --mb: 0px;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--deep);
+      color: var(--light);
+      font-family: "Onest", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overscroll-behavior: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Stage - AI/Tech Theme */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: #060b19;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.32), transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Hide old stone/fire plates, mounds & video */
+.plate,
+.cam,
+.mounds {
+  display: none !important;
+}
+
+    /* Shade */
+    .shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 17, 16, .72) 0%,
+        rgba(18, 17, 16, .18) 22%,
+        rgba(18, 17, 16, 0) 40%,
+        rgba(18, 17, 16, 0) 75%,
+        rgba(18, 17, 16, .35) 100%
+      );
+    }
+
+    /* Foreground box (Big word + Mounds) */
+    .fg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(810 * var(--s));
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .word {
+      position: absolute;
+      left: calc(-44 * var(--s));
+      top: calc(452 * var(--s));
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 125%;
+      font-weight: 600;
+      font-size: calc(340.6 * var(--s));
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--light);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .word > span {
+      display: inline-block;
+      transform: scaleX(1.05);
+      transform-origin: top left;
+    }
+
+    .word i {
+      display: inline-block;
+      font-style: normal;
+      will-change: transform, opacity;
+    }
+
+    .mounds {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(810 * var(--s) * 0.64 + var(--mb));
+      object-fit: fill;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .mound-l {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .mound-r {
+      clip-path: inset(0 0 0 50%);
+    }
+
+    /* Nav */
+    header.nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(86 * var(--u));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u));
+      z-index: 5;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: max(40px, calc(52 * var(--u)));
+      height: max(40px, calc(52 * var(--u)));
+    }
+
+    .logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .links {
+      position: absolute;
+      left: calc(436 * var(--u));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      list-style: none;
+      gap: calc(80 * var(--u));
+    }
+
+    .links li {
+      overflow: hidden;
+    }
+
+    .links a {
+      display: inline-block;
+      padding: 6px 0;
+      line-height: 14px;
+      font-size: max(11px, calc(12.5 * var(--u)));
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      transition: opacity 0.3s ease;
+    }
+
+    .links a:hover {
+      opacity: 0.6;
+    }
+
+    .menu {
+      width: max(28px, calc(32 * var(--u)));
+      height: max(28px, calc(24 * var(--u)));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: max(6px, calc(9 * var(--u)));
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--light);
+    }
+
+    /* Glyph Column */
+    .glyphs {
+      position: absolute;
+      left: calc(32 * var(--u));
+      top: calc(211 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(13.8 * var(--u));
+      z-index: 4;
+      color: rgba(237, 227, 218, .8);
+      pointer-events: none;
+    }
+
+    .glyphs svg {
+      width: max(11px, calc(17 * var(--u)));
+      height: max(11px, calc(17 * var(--u)));
+      display: block;
+    }
+
+    /* Hero Section */
+    .h1 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .h1 h1,
+    .h1 .body,
+    .h1 .vcard,
+    .h1 .caps {
+      pointer-events: auto;
+    }
+
+    .h1 h1 {
+      position: absolute;
+      left: calc(38 * var(--u));
+      top: calc(93 * var(--u));
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 100%;
+      font-weight: 400;
+      font-size: calc(48.4 * var(--u));
+      line-height: 1.2;
+      letter-spacing: -0.012em;
+      word-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .h1 h1 > span {
+      display: block;
+    }
+
+    .h1 .body {
+      position: absolute;
+      left: calc(1210 * var(--u));
+      top: calc(99 * var(--u));
+      width: calc(194 * var(--u));
+      overflow: hidden;
+      font-size: max(11px, calc(12.6 * var(--u)));
+      line-height: 1.36;
+      color: rgba(237, 227, 218, .86);
+    }
+
+    .h1 .body > span {
+      display: block;
+    }
+
+    .vcard {
+      position: absolute;
+      left: calc(92 * var(--u));
+      top: calc(206 * var(--u));
+      width: calc(164 * var(--u));
+      height: calc(114 * var(--u));
+      border: 1px solid rgba(237, 227, 218, .18);
+      background-color: var(--dark);
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85");
+      background-size: 200% 200%;
+      background-position: 100% 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vcard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 17, 16, .18);
+      pointer-events: none;
+    }
+
+    #play {
+      position: relative;
+      z-index: 1;
+      width: max(16px, calc(26 * var(--u)));
+      height: max(16px, calc(26 * var(--u)));
+    }
+
+    .caps {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(14 * var(--u));
+      height: calc(40 * var(--u));
+    }
+
+    .cap {
+      position: absolute;
+      bottom: 0;
+      overflow: hidden;
+    }
+
+    .cap-1 { left: calc(37 * var(--u)); }
+    .cap-2 { left: calc(411 * var(--u)); }
+    .cap-3 { left: calc(786 * var(--u)); }
+    .cap-4 { left: calc(1173 * var(--u)); }
+
+    .mi {
+      display: flex;
+      align-items: center;
+      gap: calc(14 * var(--u));
+    }
+
+    .cap-num {
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 104%;
+      font-weight: 300;
+      font-size: calc(33.3 * var(--u));
+      line-height: 1;
+    }
+
+    .cap-txt {
+      border-left: 1px solid rgba(237, 227, 218, .4);
+      padding-left: calc(12 * var(--u));
+      font-size: max(11px, calc(11.6 * var(--u)));
+      line-height: 1.3;
+      color: rgba(237, 227, 218, .82);
+    }
+
+    /* Section 2 */
+    .s2 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .s2 h2,
+    .s2 .s2-body,
+    .s2 .s2-arrow,
+    .s2 .card {
+      opacity: 0;
+    }
+
+    .stage.is-s2 .s2 {
+      pointer-events: auto;
+    }
+
+    .stage.is-s2 .s2 h2,
+    .stage.is-s2 .s2 .s2-body,
+    .stage.is-s2 .s2 .s2-arrow,
+    .stage.is-s2 .s2 .card {
+      opacity: 1;
+    }
+
+    .stage.is-s2 .h1 {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stage.is-s2 .plate-s2 {
+      opacity: 1;
+    }
+
+    .s2 h2 {
+      position: absolute;
+      left: calc(74 * var(--u));
+      top: calc(124 * var(--u));
+      font-family: "Archivo Wide", sans-serif;
+      font-stretch: 90%;
+      font-weight: 400;
+      font-size: calc(37.7 * var(--u));
+      line-height: calc(43 * var(--u));
+      text-transform: uppercase;
+    }
+
+    .s2-body {
+      position: absolute;
+      left: calc(74 * var(--u));
+      top: calc(289 * var(--u));
+      width: calc(246 * var(--u));
+      font-size: max(11px, calc(14.2 * var(--u)));
+      line-height: 1.5;
+      color: rgba(237, 227, 218, .86);
+    }
+
+    .s2-arrow {
+      position: absolute;
+      left: calc(73 * var(--u));
+      top: calc(472 * var(--u));
+      width: max(24px, calc(26 * var(--u)));
+      height: max(24px, calc(26 * var(--u)));
+    }
+
+    .cards {
+      position: absolute;
+      left: calc(704 * var(--u));
+      top: calc(480 * var(--u));
+      display: flex;
+      gap: calc(19 * var(--u));
+    }
+
+    .card {
+      position: relative;
+      width: calc(216 * var(--u));
+      height: calc(246 * var(--u));
+      background: var(--dark);
+      border: 1px solid rgba(237, 227, 218, .12);
+      overflow: hidden;
+      display: block;
+    }
+
+    .card-img {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85");
+      background-size: 200% 200%;
+      transition: transform 0.9s var(--ease-out);
+      will-change: transform;
+    }
+
+    .card-1 .card-img { background-position: 0% 0%; }
+    .card-2 .card-img { background-position: 100% 0%; }
+    .card-3 .card-img { background-position: 0% 100%; }
+
+    .card:hover .card-img {
+      transform: scale(1.05);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 17, 16, 0) 55%,
+        rgba(18, 17, 16, .55) 100%
+      );
+      pointer-events: none;
+    }
+
+    .card-label {
+      position: absolute;
+      left: calc(16 * var(--u));
+      bottom: calc(14 * var(--u));
+      z-index: 2;
+      font-size: max(11px, calc(16.5 * var(--u)));
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Pre-intro state */
+    .stage.pre .plate-h1 {
+      transform: scale(1.3);
+    }
+
+    .stage.pre .fg,
+    .stage.pre .links,
+    .stage.pre .menu,
+    .stage.pre .glyphs,
+    .stage.pre .h1 {
+      opacity: 0;
+    }
+
+    /* Reduced motion */
+    .stage.rm.is-s2 .fg {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-img {
+        transition: none !important;
+      }
+    }
+
+    /* ================= SMALL SCREENS (Phone / Portrait) ================= */
+    @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+      :root {
+        --u: calc(100vw / 390);
+        --mb: 96px;
+      }
+
+      header.nav {
+        height: auto;
+        padding: 16px 18px 0;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .links {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .links a {
+        font-size: 11px;
+      }
+
+      .menu {
+        width: 30px;
+        height: 28px;
+        gap: 7px;
+      }
+
+      .shade {
+        background: linear-gradient(
+          to bottom,
+          rgba(18, 17, 16, .9) 0%,
+          rgba(18, 17, 16, .62) 30%,
+          rgba(18, 17, 16, .25) 48%,
+          rgba(18, 17, 16, 0) 60%,
+          rgba(18, 17, 16, .45) 100%
+        );
+      }
+
+      .glyphs {
+        flex-direction: row;
+        left: 18px;
+        top: 94px;
+        gap: 12px;
+      }
+
+      .glyphs svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .h1 h1 {
+        left: 18px;
+        right: 18px;
+        top: 118px;
+        white-space: normal;
+        font-size: min(26px, 6.4vw);
+        line-height: 1.2;
+      }
+
+      .h1 .body {
+        left: 18px;
+        top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px);
+        width: min(300px, 60vw);
+        font-size: 12.5px;
+      }
+
+      .vcard {
+        left: auto;
+        right: 18px;
+        top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px);
+        width: min(120px, 26vw);
+        height: min(84px, 18vw);
+      }
+
+      .caps {
+        left: 18px;
+        right: 18px;
+        bottom: 16px;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .cap {
+        position: static;
+      }
+
+      .mi {
+        gap: 10px;
+      }
+
+      .cap-num {
+        font-size: 22px;
+      }
+
+      .cap-txt {
+        font-size: 11px;
+        padding-left: 8px;
+      }
+
+      .fg {
+        height: calc(100vw * 810 / 1440 + 192px);
+      }
+
+      .s2 h2 {
+        left: 18px;
+        top: 118px;
+        font-size: min(24px, 6vw);
+        line-height: 1.28;
+      }
+
+      .s2-body {
+        left: 18px;
+        top: calc(118px + 3 * 1.28 * min(24px, 6vw) + 18px);
+        width: min(330px, calc(100vw - 36px));
+        font-size: 12.5px;
+      }
+
+      .cards {
+        left: 18px;
+        right: 18px;
+        top: auto;
+        bottom: 20px;
+        gap: 8px;
+      }
+
+      .card {
+        width: calc((100vw - 52px) / 3);
+        height: auto;
+        aspect-ratio: 216 / 246;
+      }
+
+      .card-label {
+        left: 10px;
+        bottom: 10px;
+        font-size: 11px;
+      }
+
+      .s2-arrow {
+        left: 18px;
+        top: auto;
+        bottom: calc(20px + ((100vw - 52px) / 3) * (246 / 216) + 14px);
+      }
+    }
+
+    /* ================= TABLETS IN PORTRAIT ================= */
+    @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+      :root {
+        --u: calc(100vw / 760);
+        --mb: 76px;
+      }
+
+      header.nav {
+        flex-wrap: nowrap;
+        padding: 18px 28px 0;
+      }
+
+      .links {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: auto;
+        order: 0;
+        gap: 36px;
+        margin-top: 0;
+      }
+
+      .links a {
+        font-size: 12px;
+      }
+
+      .h1 h1 {
+        top: 130px;
+        font-size: min(40px, 5.4vw);
+      }
+
+      .h1 .body {
+        top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 16px);
+        width: 300px;
+        font-size: 14px;
+      }
+
+      .vcard {
+        top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 16px);
+        width: 200px;
+        height: 140px;
+      }
+
+      .caps {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .fg {
+        height: calc(100vw * 810 / 1440 + 152px);
+      }
+
+      .s2 h2 {
+        font-size: min(34px, 4.6vw);
+      }
+
+      .cards {
+        left: 32px;
+        right: 32px;
+        gap: 14px;
+      }
+
+      .card {
+        width: calc((100vw - 92px) / 3);
+      }
+    }
+
+    /* ================= SHORT LANDSCAPE PHONES ================= */
+    @media (max-height: 520px) and (orientation: landscape) {
+      :root {
+        --u: calc(100vh / 470);
+        --mb: 36px;
+      }
+
+      header.nav {
+        height: 54px;
+        padding: 0 20px;
+        flex-wrap: nowrap;
+      }
+
+      .links {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: auto;
+        order: 0;
+        gap: 22px;
+        margin-top: 0;
+      }
+
+      .h1 h1 {
+        left: 20px;
+        right: auto;
+        top: 64px;
+        width: 58vw;
+        white-space: normal;
+        font-size: clamp(15px, 2.6vw, 22px);
+      }
+
+      .h1 .body {
+        left: auto;
+        right: 20px;
+        top: 64px;
+        width: 32vw;
+        font-size: 11px;
+      }
+
+      .vcard,
+      .glyphs,
+      .s2-arrow {
+        display: none;
+      }
+
+      .caps {
+        left: 20px;
+        right: 20px;
+        bottom: 8px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        height: auto;
+      }
+
+      .cap {
+        position: static;
+      }
+
+      .fg {
+        height: calc(100vw * 810 / 1440 + 36px);
+      }
+
+      .cards {
+        left: auto;
+        right: 20px;
+        top: auto;
+        bottom: 16px;
+        gap: 10px;
+      }
+
+      .card {
+        width: min(150px, 15vw);
+        height: auto;
+        aspect-ratio: 216 / 246;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage pre" id="stage">
+    <!-- 1. Hero background plate -->
+    <img
+      class="plate plate-h1"
+      id="plateH1"
+      src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+
+    <!-- 2. Section 2 background plate -->
+    <img
+      class="plate plate-s2"
+      id="plateS2"
+      src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85"
+      alt=""
+      decoding="async"
+    />
+
+    <!-- 3. Camera canvas -->
+    <canvas class="cam" id="cam" width="1280" height="720"></canvas>
+
+    <!-- 4. Shade -->
+    <div class="shade"></div>
+
+    <!-- 5. Foreground box (6 letters for exact animation timing) -->
+    <div class="fg" id="fg">
+      <div class="word" id="word">
+        <span><i>A</i><i>g</i><i>e</i><i>n</i><i>c</i><i>y</i></span>
+      </div>
+      <img
+        class="mounds mound-l"
+        id="moundL"
+        crossorigin="anonymous"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+        alt=""
+      />
+      <img
+        class="mounds mound-r"
+        id="moundR"
+        crossorigin="anonymous"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"
+        alt=""
+      />
+    </div>
+
+    <!-- 6. Nav (Linked directly to your Next.js Agency pages) -->
+    <header class="nav">
+      <a href="/" target="_top" class="logo" aria-label="AI Agency Home">
+        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="26" stroke="#EDE3DA" stroke-width="1.6" />
+          <circle cx="28" cy="28" r="21" stroke="#EDE3DA" stroke-width="0.8" stroke-dasharray="1.5 3" />
+          <path d="M28 13C28 13 35.5 21.2 35.5 28.2C35.5 32.5 32.1 36 28 36C23.9 36 20.5 32.5 20.5 28.2C20.5 24.4 22.8 21.1 24.7 19.2C24.4 21.5 25.6 23.2 27.1 23.8C26.2 20.6 26.8 16.5 28 13Z" fill="#EDE3DA" />
+          <line x1="17" y1="41" x2="39" y2="41" stroke="#EDE3DA" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="20" y1="45" x2="36" y2="45" stroke="#EDE3DA" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <ul class="links" id="navLinks">
+        <li><a href="/services" target="_top">Services</a></li>
+        <li><a href="/about" target="_top">About</a></li>
+        <li><a href="/industries" target="_top">Industries</a></li>
+        <li><a href="/projects" target="_top">Projects</a></li>
+        <li><a href="/contact" target="_top">Contact</a></li>
+      </ul>
+
+      <a href="/start-a-project" target="_top" class="menu" id="menuBtn" aria-label="Start a Project">
+        <span></span>
+        <span></span>
+      </a>
+    </header>
+
+    <!-- 7. Glyph column -->
+    <div class="glyphs" id="glyphs" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+        <line x1="8" y1="1.5" x2="8" y2="14.5" />
+        <line x1="4.5" y1="5" x2="11.5" y2="5" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+        <polygon points="8,2 14,8 8,14 2,8" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+        <line x1="8" y1="2.5" x2="8" y2="13.5" />
+        <line x1="2.5" y1="8" x2="13.5" y2="8" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <circle cx="8" cy="8" r="1.4" />
+        <circle cx="8" cy="3" r="1.1" />
+        <circle cx="8" cy="13" r="1.1" />
+        <circle cx="3" cy="8" r="1.1" />
+        <circle cx="13" cy="8" r="1.1" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1">
+        <line x1="8" y1="2" x2="8" y2="14" />
+        <line x1="2" y1="8" x2="14" y2="8" />
+        <line x1="3.8" y1="3.8" x2="12.2" y2="12.2" />
+        <line x1="12.2" y1="3.8" x2="3.8" y2="12.2" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" />
+      </svg>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+        <polygon points="8,2.2 14,13.2 2,13.2" />
+        <line x1="5" y1="9.5" x2="11" y2="9.5" />
+      </svg>
+    </div>
+
+    <!-- 8. Hero section -->
+    <section class="h1" id="hero">
+      <h1><span id="h1Title">Intelligent solutions that move businesses.</span></h1>
+      <p class="body"><span id="h1Body">AI-Powered. Human-Managed. From AI automation and chatbots to scalable software and data intelligence.</span></p>
+
+      <a href="/start-a-project" target="_top" class="vcard" id="vcard" aria-label="Start Your Project">
+        <svg id="play" viewBox="0 0 24 24" fill="none">
+          <path d="M7 4L19 12L7 20Z" stroke="#EDE3DA" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <div class="caps">
+        <div class="cap cap-1">
+          <div class="mi">
+            <span class="cap-num">01</span>
+            <span class="cap-txt">AI Automation,<br />human control.</span>
+          </div>
+        </div>
+        <div class="cap cap-2">
+          <div class="mi">
+            <span class="cap-num">02</span>
+            <span class="cap-txt">Smart Agents,<br />24/7 response.</span>
+          </div>
+        </div>
+        <div class="cap cap-3">
+          <div class="mi">
+            <span class="cap-num">03</span>
+            <span class="cap-txt">Data Clarity,<br />faster growth.</span>
+          </div>
+        </div>
+        <div class="cap cap-4">
+          <div class="mi">
+            <span class="cap-num">04</span>
+            <span class="cap-txt">52 Services,<br />7 departments.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Section 2 -->
+    <section class="s2" id="s2">
+      <h2 id="s2Title">Intelligent<br />AI systems<br />for business.</h2>
+      <p class="s2-body" id="s2Body">
+        From AI Web Development, Workflow Automation, and 24/7 Chatbots to Power BI Analytics and Custom SaaS. We combine advanced AI speed with dedicated human engineering and ongoing support.
+      </p>
+      <a href="/services" target="_top" aria-label="Explore All Services">
+        <svg class="s2-arrow" id="s2Arrow" viewBox="0 0 26 26" fill="none" stroke="#EDE3DA" stroke-width="1.5">
+          <line x1="3" y1="23" x2="23" y2="3" />
+          <polyline points="8,3 23,3 23,18" />
+        </svg>
+      </a>
+
+      <div class="cards">
+        <a href="/services/ai-web-development" target="_top" class="card card-1" id="card1">
+          <div class="card-img"></div>
+          <span class="card-label">AI Web &amp; SaaS</span>
+        </a>
+        <a href="/services/ai-automation" target="_top" class="card card-2" id="card2">
+          <div class="card-img"></div>
+          <span class="card-label">AI Automation</span>
+        </a>
+        <a href="/services/ai-chatbots-agents" target="_top" class="card card-3" id="card3">
+          <div class="card-img"></div>
+          <span class="card-label">AI Agents</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const VIDEO_URL = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4";
+      const QOUT = "cubic-bezier(.25,1,.5,1)";
+      const COUT = "cubic-bezier(.33,1,.68,1)";
+      const CIN = "cubic-bezier(.32,0,.67,0)";
+
+      const stage = document.getElementById("stage");
+      const plateH1 = document.getElementById("plateH1");
+      const plateS2 = document.getElementById("plateS2");
+      const camCanvas = document.getElementById("cam");
+      const camCtx = camCanvas.getContext("2d");
+      const fg = document.getElementById("fg");
+      const word = document.getElementById("word");
+      const letters = Array.from(word.querySelectorAll("i"));
+      const moundL = document.getElementById("moundL");
+      const moundR = document.getElementById("moundR");
+      const navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+      const menuBtn = document.getElementById("menuBtn");
+      const glyphs = document.getElementById("glyphs");
+      const h1Title = document.getElementById("h1Title");
+      const h1Body = document.getElementById("h1Body");
+      const vcard = document.getElementById("vcard");
+      const playIcon = document.getElementById("play");
+      const capRows = Array.from(document.querySelectorAll(".cap .mi"));
+      const s2Title = document.getElementById("s2Title");
+      const s2Body = document.getElementById("s2Body");
+      const s2Arrow = document.getElementById("s2Arrow");
+      const cards = [
+        document.getElementById("card1"),
+        document.getElementById("card2"),
+        document.getElementById("card3"),
+      ];
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let activeAnims = [];
+      let state = 0; // 0 = hero, 1 = section 2
+      let locked = true;
+
+      function track(anim) {
+        activeAnims.push(anim);
+        return anim;
+      }
+
+      function commitAndClearAnims() {
+        for (const a of activeAnims) {
+          try { a.commitStyles(); } catch (_) {}
+          try { a.cancel(); } catch (_) {}
+        }
+        activeAnims = [];
+      }
+
+      // ================= 5. MOUNDS GREEN-EDGE CLEANUP =================
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function cleanMounds() {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              const ctx = c.getContext("2d");
+              ctx.drawImage(img, 0, 0);
+              const imgData = ctx.getImageData(0, 0, c.width, c.height);
+              const data = imgData.data;
+              for (let i = 0; i < data.length; i += 4) {
+                const a = data[i + 3];
+                if (a > 0) {
+                  const r = data[i];
+                  const g = data[i + 1];
+                  const b = data[i + 2];
+                  const m = Math.max(r, b);
+                  const d = (g - m) / 255;
+                  if (d > 0) {
+                    data[i + 3] = Math.round(a * (1 - smoothstep(0.10, 0.38, d)));
+                    data[i + 1] = Math.min(g, Math.round(m * 0.96));
+                  }
+                }
+              }
+              ctx.putImageData(imgData, 0, 0);
+              c.toBlob((blob) => {
+                if (!blob) return resolve();
+                const url = URL.createObjectURL(blob);
+                moundL.src = url;
+                moundR.src = url;
+                Promise.all([
+                  moundL.decode().catch(() => {}),
+                  moundR.decode().catch(() => {}),
+                ]).then(resolve);
+              }, "image/png");
+            } catch (_) {
+              resolve();
+            }
+          };
+          img.onerror = () => resolve();
+          img.src = moundL.src;
+        });
+      }
+
+      // ================= 6. CAMERA CLIP FRAME CACHE =================
+      let frameBlobs = [];
+      let cacheReady = false;
+      const bitmapCache = new Map();
+      const pendingDecodes = new Set();
+      let inFlight = 0;
+      let lastDrawn = -1;
+
+      function parseMp4(buf) {
+        const view = new DataView(buf);
+        const bytes = new Uint8Array(buf);
+        const readStr = (o, l) => String.fromCharCode(...bytes.slice(o, o + l));
+
+        function findBoxes(start, end, targetTypes) {
+          const res = [];
+          let pos = start;
+          while (pos + 8 <= end) {
+            let size = view.getUint32(pos);
+            const type = readStr(pos + 4, 4);
+            let header = 8;
+            if (size === 1) {
+              size = Number(view.getBigUint64(pos + 8));
+              header = 16;
+            } else if (size === 0) {
+              size = end - pos;
+            }
+            if (size < header || pos + size > end) break;
+            if (targetTypes.includes(type)) {
+              res.push({ type, start: pos + header, end: pos + size });
+            }
+            pos += size;
+          }
+          return res;
+        }
+
+        const moov = findBoxes(0, buf.byteLength, ["moov"])[0];
+        if (!moov) throw new Error("No moov");
+        const traks = findBoxes(moov.start, moov.end, ["trak"]);
+
+        for (const trak of traks) {
+          const mdia = findBoxes(trak.start, trak.end, ["mdia"])[0];
+          if (!mdia) continue;
+          const mdhd = findBoxes(mdia.start, mdia.end, ["mdhd"])[0];
+          const minf = findBoxes(mdia.start, mdia.end, ["minf"])[0];
+          if (!minf) continue;
+          const stbl = findBoxes(minf.start, minf.end, ["stbl"])[0];
+          if (!stbl) continue;
+
+          const stsd = findBoxes(stbl.start, stbl.end, ["stsd"])[0];
+          if (!stsd) continue;
+          // Visual sample entry inside stsd (skip 8 bytes version/flags+count)
+          const entryStart = stsd.start + 8;
+          const entryType = readStr(entryStart + 4, 4);
+          if (entryType !== "avc1" && entryType !== "avc3") continue;
+
+          // avcC is inside visual sample entry after 86 bytes
+          const avcCBox = findBoxes(entryStart + 86, stsd.end, ["avcC"])[0];
+          if (!avcCBox) continue;
+
+          const avcC = bytes.slice(avcCBox.start, avcCBox.end);
+          const hex = (n) => n.toString(16).padStart(2, "0");
+          const codec = `avc1.${hex(avcC[1])}${hex(avcC[2])}${hex(avcC[3])}`;
+
+          let timescale = 24000;
+          if (mdhd) {
+            const ver = view.getUint8(mdhd.start);
+            timescale = ver === 1 ? view.getUint32(mdhd.start + 20) : view.getUint32(mdhd.start + 12);
+          }
+
+          // stsz
+          const stsz = findBoxes(stbl.start, stbl.end, ["stsz"])[0];
+          const defaultSize = view.getUint32(stsz.start + 4);
+          const sampleCount = view.getUint32(stsz.start + 8);
+          const sizes = new Uint32Array(sampleCount);
+          if (defaultSize > 0) {
+            sizes.fill(defaultSize);
+          } else {
+            for (let i = 0; i < sampleCount; i++) {
+              sizes[i] = view.getUint32(stsz.start + 12 + i * 4);
+            }
+          }
+
+          // stsc
+          const stsc = findBoxes(stbl.start, stbl.end, ["stsc"])[0];
+          const stscCount = view.getUint32(stsc.start + 4);
+          const stscEntries = [];
+          for (let i = 0; i < stscCount; i++) {
+            const o = stsc.start + 8 + i * 12;
+            stscEntries.push({
+              firstChunk: view.getUint32(o),
+              samplesPerChunk: view.getUint32(o + 4),
+            });
+          }
+
+          // stco / co64
+          const stco = findBoxes(stbl.start, stbl.end, ["stco"])[0];
+          const co64 = findBoxes(stbl.start, stbl.end, ["co64"])[0];
+          const chunkOffsets = [];
+          if (stco) {
+            const c = view.getUint32(stco.start + 4);
+            for (let i = 0; i < c; i++) chunkOffsets.push(view.getUint32(stco.start + 8 + i * 4));
+          } else if (co64) {
+            const c = view.getUint32(co64.start + 4);
+            for (let i = 0; i < c; i++) chunkOffsets.push(Number(view.getBigUint64(co64.start + 8 + i * 8)));
+          }
+
+          // stss (keyframes)
+          const stss = findBoxes(stbl.start, stbl.end, ["stss"])[0];
+          const keyframes = new Set();
+          if (stss) {
+            const c = view.getUint32(stss.start + 4);
+            for (let i = 0; i < c; i++) keyframes.add(view.getUint32(stss.start + 8 + i * 4) - 1);
+          } else {
+            for (let i = 0; i < sampleCount; i++) keyframes.add(i);
+          }
+
+          // stts (durations)
+          const stts = findBoxes(stbl.start, stbl.end, ["stts"])[0];
+          const durations = [];
+          if (stts) {
+            const c = view.getUint32(stts.start + 4);
+            for (let i = 0; i < c; i++) {
+              const cnt = view.getUint32(stts.start + 8 + i * 8);
+              const delta = view.getUint32(stts.start + 12 + i * 8);
+              for (let j = 0; j < cnt; j++) durations.push(delta);
+            }
+          }
+
+          // Build sample table
+          const samples = [];
+          let sampleIdx = 0;
+          let ts = 0;
+          for (let chunkIdx = 0; chunkIdx < chunkOffsets.length && sampleIdx < sampleCount; chunkIdx++) {
+            const chunkNum = chunkIdx + 1;
+            let spc = stscEntries[0].samplesPerChunk;
+            for (let k = 0; k < stscEntries.length; k++) {
+              if (stscEntries[k].firstChunk <= chunkNum) spc = stscEntries[k].samplesPerChunk;
+              else break;
+            }
+            let offset = chunkOffsets[chunkIdx];
+            for (let s = 0; s < spc && sampleIdx < sampleCount; s++) {
+              const sz = sizes[sampleIdx];
+              const dur = durations[sampleIdx] || Math.round(timescale / 24);
+              samples.push({
+                offset,
+                size: sz,
+                key: keyframes.has(sampleIdx),
+                timestamp: Math.round((ts / timescale) * 1e6),
+                duration: Math.round((dur / timescale) * 1e6),
+              });
+              offset += sz;
+              ts += dur;
+              sampleIdx++;
+            }
+          }
+
+          return { codec, description: avcC, samples };
+        }
+        throw new Error("No AVC track");
+      }
+
+      async function buildCacheWebCodecs() {
+        const res = await fetch(VIDEO_URL, { mode: "cors" });
+        const buf = await res.arrayBuffer();
+        const { codec, description, samples } = parseMp4(buf);
+
+        const off = document.createElement("canvas");
+        off.width = 1280;
+        off.height = 720;
+        const octx = off.getContext("2d");
+
+        const collected = [];
+        const blobPromises = [];
+
+        const decoder = new VideoDecoder({
+          output: (frame) => {
+            const ts = frame.timestamp;
+            octx.drawImage(frame, 0, 0, 1280, 720);
+            frame.close();
+            blobPromises.push(
+              new Promise((r) => {
+                off.toBlob((blob) => {
+                  if (blob) collected.push({ ts, blob });
+                  r();
+                }, "image/jpeg", 0.86);
+              })
+            );
+          },
+          error: () => {},
+        });
+
+        decoder.configure({ codec, description, optimizeForLatency: false });
+        for (const s of samples) {
+          decoder.decode(
+            new EncodedVideoChunk({
+              type: s.key ? "key" : "delta",
+              timestamp: s.timestamp,
+              duration: s.duration,
+              data: new Uint8Array(buf, s.offset, s.size),
+            })
+          );
+        }
+        await decoder.flush();
+        decoder.close();
+        await Promise.all(blobPromises);
+
+        collected.sort((a, b) => a.ts - b.ts);
+        frameBlobs = collected.map((x) => x.blob);
+        if (frameBlobs.length > 20) cacheReady = true;
+      }
+
+      function buildCacheFallback() {
+        return new Promise((resolve) => {
+          const v = document.createElement("video");
+          v.crossOrigin = "anonymous";
+          v.muted = true;
+          v.playsInline = true;
+          v.src = VIDEO_URL;
+          v.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;";
+          document.body.appendChild(v);
+
+          const off = document.createElement("canvas");
+          off.width = 1280;
+          off.height = 720;
+          const octx = off.getContext("2d");
+          const collected = [];
+
+          if (!("requestVideoFrameCallback" in v)) {
+            v.remove();
+            return resolve();
+          }
+
+          const grab = (_, meta) => {
+            octx.drawImage(v, 0, 0, 1280, 720);
+            off.toBlob((blob) => {
+              if (blob) collected.push({ ts: meta.mediaTime, blob });
+            }, "image/jpeg", 0.86);
+            if (!v.ended) v.requestVideoFrameCallback(grab);
+          };
+
+          v.addEventListener("ended", () => {
+            collected.sort((a, b) => a.ts - b.ts);
+            frameBlobs = collected.map((x) => x.blob);
+            if (frameBlobs.length > 20) cacheReady = true;
+            v.remove();
+            resolve();
+          });
+
+          v.addEventListener("error", () => {
+            v.remove();
+            resolve();
+          });
+
+          v.requestVideoFrameCallback(grab);
+          v.play().catch(() => {
+            v.remove();
+            resolve();
+          });
+        });
+      }
+
+      function prefetchFrames(targetIdx, dir) {
+        for (let step = 0; step <= 6; step++) {
+          const idx = targetIdx + step * dir;
+          if (idx < 0 || idx >= frameBlobs.length) continue;
+          if (bitmapCache.has(idx) || pendingDecodes.has(idx)) continue;
+          if (inFlight >= 4) break;
+          pendingDecodes.add(idx);
+          inFlight++;
+          createImageBitmap(frameBlobs[idx])
+            .then((bmp) => {
+              bitmapCache.set(idx, bmp);
+            })
+            .catch(() => {})
+            .finally(() => {
+              pendingDecodes.delete(idx);
+              inFlight--;
+            });
+        }
+      }
+
+      function pruneCache(playhead) {
+        if (bitmapCache.size <= 24) return;
+        for (const [idx, bmp] of bitmapCache.entries()) {
+          if (Math.abs(idx - playhead) > 10) {
+            bmp.close();
+            bitmapCache.delete(idx);
+          }
+        }
+      }
+
+      function drawFrameAt(p, dir) {
+        const total = frameBlobs.length;
+        if (!total) return;
+        const target = Math.max(0, Math.min(total - 1, Math.round(p * (total - 1))));
+        prefetchFrames(target, dir);
+
+        let chosen = -1;
+        for (let i = target; dir >= 0 ? i >= 0 : i < total; i -= dir) {
+          if (bitmapCache.has(i)) {
+            chosen = i;
+            break;
+          }
+        }
+        if (chosen === -1) {
+          for (const idx of bitmapCache.keys()) {
+            chosen = idx;
+            break;
+          }
+        }
+        if (chosen !== -1 && chosen !== lastDrawn) {
+          camCtx.drawImage(bitmapCache.get(chosen), 0, 0, 1280, 720);
+          lastDrawn = chosen;
+        }
+        pruneCache(target);
+      }
+
+      function runCamera(forward, delay, duration) {
+        if (!cacheReady || prefersReduced) {
+          track(
+            plateS2.animate(
+              [{ opacity: forward ? 0 : 1 }, { opacity: forward ? 1 : 0 }],
+              { delay, duration, easing: COUT, fill: "both" }
+            )
+          );
+          return;
+        }
+
+        const dir = forward ? 1 : -1;
+        setTimeout(() => {
+          stage.classList.add("cam-on");
+          lastDrawn = -1;
+          const start = performance.now();
+
+          function tick(now) {
+            const x = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - x, 3);
+            const p = forward ? eased : 1 - eased;
+            drawFrameAt(p, dir);
+
+            if (x < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              plateS2.style.opacity = forward ? "1" : "0";
+              if (!forward) {
+                stage.classList.remove("cam-on");
+              }
+            }
+          }
+          requestAnimationFrame(tick);
+        }, delay);
+      }
+
+      setTimeout(() => {
+        if (prefersReduced) return;
+        if (typeof VideoDecoder !== "undefined") {
+          buildCacheWebCodecs().catch(() => buildCacheFallback());
+        } else {
+          buildCacheFallback();
+        }
+      }, 1200);
+
+      // ================= 7. LOAD SEQUENCE =================
+      function playHeroEntrance(baseOffset = 0, isReplay = false) {
+        if (!isReplay) {
+          track(
+            plateH1.animate(
+              [{ transform: "scale(1.3)" }, { transform: "none" }],
+              { delay: baseOffset + 0, duration: 1350, easing: QOUT, fill: "both" }
+            )
+          );
+          navLinks.forEach((el, i) => {
+            track(
+              el.animate(
+                [{ transform: "translateY(-110%)" }, { transform: "none" }],
+                { delay: baseOffset + 100 + i * 100, duration: 300, easing: COUT, fill: "both" }
+              )
+            );
+          });
+          track(
+            menuBtn.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { delay: baseOffset + 530, duration: 200, easing: "linear", fill: "both" }
+            )
+          );
+          track(
+            glyphs.animate(
+              [
+                { opacity: 0, transform: "translateX(10px)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { delay: baseOffset + 600, duration: 400, easing: COUT, fill: "both" }
+            )
+          );
+        }
+
+        track(
+          moundR.animate(
+            [{ transform: "translateX(45%)" }, { transform: "none" }],
+            { delay: baseOffset + 0, duration: 1700, easing: QOUT, fill: "both" }
+          )
+        );
+        track(
+          moundL.animate(
+            [{ transform: "translateX(-45%)" }, { transform: "none" }],
+            { delay: baseOffset + 40, duration: 1700, easing: QOUT, fill: "both" }
+          )
+        );
+        track(
+          h1Title.animate(
+            [{ transform: "translateY(-100%)" }, { transform: "none" }],
+            { delay: baseOffset + 390, duration: 950, easing: COUT, fill: "both" }
+          )
+        );
+        track(
+          h1Body.animate(
+            [{ transform: "translateY(100%)" }, { transform: "none" }],
+            { delay: baseOffset + 450, duration: 900, easing: COUT, fill: "both" }
+          )
+        );
+        track(
+          vcard.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { delay: baseOffset + 570, duration: 260, easing: "linear", fill: "both" }
+          )
+        );
+
+        const letterOffsets = [0, 100, 270, 240, 200, 370];
+        letters.forEach((el, i) => {
+          track(
+            el.animate(
+              [
+                { opacity: 0, transform: "translateY(.06em)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { delay: baseOffset + 630 + letterOffsets[i], duration: 450, easing: COUT, fill: "both" }
+            )
+          );
+        });
+
+        track(
+          playIcon.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { delay: baseOffset + 970, duration: 230, easing: "linear", fill: "both" }
+          )
+        );
+
+        const capDelays = [730, 870, 970, 1000];
+        capRows.forEach((el, i) => {
+          track(
+            el.animate(
+              [{ transform: "translateY(100%)" }, { transform: "none" }],
+              { delay: baseOffset + capDelays[i], duration: 220, easing: COUT, fill: "both" }
+            )
+          );
+        });
+      }
+
+      // ================= 8 & 9. SCROLL TRANSITIONS =================
+      function buildSmoothScrollKeyframes(forward) {
+        const frames = [];
+        const vh = window.innerHeight;
+        for (let k = 0; k <= 54; k++) {
+          const offset = k / 54;
+          const t = offset * 1.8;
+          let f;
+          if (k === 54) {
+            f = 0;
+          } else if (t < 0.47) {
+            f = 1 - 1.506 * t;
+          } else {
+            f = 0.293 * Math.exp(-(t - 0.47) / 0.232);
+          }
+          const frac = forward ? f : 1 - f;
+          frames.push({
+            offset,
+            transform: `translateY(${(frac * vh).toFixed(2)}px)`,
+            opacity: 1,
+          });
+        }
+        return frames;
+      }
+
+      function goToSection2() {
+        if (locked || state === 1) return;
+        if (prefersReduced) {
+          state = 1;
+          stage.classList.add("is-s2");
+          return;
+        }
+
+        locked = true;
+        state = 1;
+        commitAndClearAnims();
+
+        // Hero out
+        track(
+          h1Title.animate(
+            [{ transform: "none" }, { transform: "translateY(-100%)" }],
+            { delay: 0, duration: 280, easing: CIN, fill: "both" }
+          )
+        );
+        track(
+          h1Body.animate(
+            [{ transform: "none" }, { transform: "translateY(100%)" }],
+            { delay: 50, duration: 250, easing: CIN, fill: "both" }
+          )
+        );
+        capRows.forEach((el, i) => {
+          track(
+            el.animate(
+              [{ transform: "none" }, { transform: "translateY(100%)" }],
+              { delay: i * 20, duration: 260, easing: CIN, fill: "both" }
+            )
+          );
+        });
+        track(
+          vcard.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { delay: 350, duration: 130, easing: "linear", fill: "both" }
+          )
+        );
+
+        const fgRect = fg.getBoundingClientRect();
+        const wordRect = word.getBoundingClientRect();
+        const D = Math.round(fgRect.bottom - wordRect.top + 8);
+        letters.forEach((el, i) => {
+          track(
+            el.animate(
+              [{ transform: "none" }, { transform: `translateY(${D}px)` }],
+              { delay: i * 65, duration: 450, easing: CIN, fill: "both" }
+            )
+          );
+        });
+
+        track(
+          moundL.animate(
+            [{ transform: "none" }, { transform: "translateX(-51%)" }],
+            { delay: 20, duration: 560, easing: CIN, fill: "both" }
+          )
+        );
+        track(
+          moundR.animate(
+            [{ transform: "none" }, { transform: "translateX(51%)" }],
+            { delay: 150, duration: 450, easing: CIN, fill: "both" }
+          )
+        );
+
+        // Section 2 in
+        const kfIn = buildSmoothScrollKeyframes(true);
+        const s2Items = [
+          { el: s2Title, lag: 0 },
+          { el: s2Body, lag: 100 },
+          { el: s2Arrow, lag: 100 },
+          { el: cards[0], lag: 0 },
+          { el: cards[1], lag: 150 },
+          { el: cards[2], lag: 300 },
+        ];
+        s2Items.forEach(({ el, lag }) => {
+          track(
+            el.animate(kfIn, {
+              delay: 180 + lag,
+              duration: 1800,
+              easing: "linear",
+              fill: "both",
+            })
+          );
+        });
+
+        // Camera forward
+        runCamera(true, 550, 1700);
+
+        setTimeout(() => {
+          stage.classList.add("is-s2");
+          locked = false;
+        }, 2300);
+      }
+
+      function goToHero() {
+        if (locked || state === 0) return;
+        if (prefersReduced) {
+          state = 0;
+          stage.classList.remove("is-s2");
+          return;
+        }
+
+        locked = true;
+        state = 0;
+        stage.classList.remove("is-s2");
+        commitAndClearAnims();
+
+        // Section 2 out (mirrored curve, reversed lags)
+        const kfOut = buildSmoothScrollKeyframes(false);
+        const s2Items = [
+          { el: s2Title, lag: 100 },
+          { el: s2Body, lag: 0 },
+          { el: s2Arrow, lag: 0 },
+          { el: cards[0], lag: 300 },
+          { el: cards[1], lag: 150 },
+          { el: cards[2], lag: 0 },
+        ];
+        s2Items.forEach(({ el, lag }) => {
+          track(
+            el.animate(kfOut, {
+              delay: lag,
+              duration: 1800,
+              easing: "linear",
+              fill: "both",
+            })
+          );
+        });
+
+        // Camera backwards
+        runCamera(false, 200, 1700);
+
+        // Hero replay with 800ms base offset
+        playHeroEntrance(800, true);
+
+        setTimeout(() => {
+          locked = false;
+        }, 2300);
+      }
+
+      // ================= INPUT TRIGGERS =================
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          if (Math.abs(e.deltaY) > 4) {
+            if (e.deltaY > 0) goToSection2();
+            else goToHero();
+          }
+        },
+        { passive: false }
+      );
+
+      let touchStartY = null;
+      window.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          e.preventDefault();
+          if (touchStartY === null || e.touches.length !== 1) return;
+          const dy = touchStartY - e.touches[0].clientY;
+          if (Math.abs(dy) > 30) {
+            touchStartY = null;
+            if (dy > 0) goToSection2();
+            else goToHero();
+          }
+        },
+        { passive: false }
+      );
+      window.addEventListener("touchend", () => {
+        touchStartY = null;
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+          e.preventDefault();
+          goToSection2();
+        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+          e.preventDefault();
+          goToHero();
+        }
+      });
+
+      // ================= BOOT =================
+      let started = false;
+      function startIntro() {
+        if (started) return;
+        started = true;
+        if (prefersReduced) {
+          stage.classList.remove("pre");
+          stage.classList.add("rm");
+          locked = false;
+          return;
+        }
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            stage.classList.remove("pre");
+            playHeroEntrance(0, false);
+            setTimeout(() => {
+              locked = false;
+            }, 1450);
+          });
+        });
+      }
+
+      const failsafe = setTimeout(startIntro, 2500);
+      Promise.all([
+        document.fonts.ready.catch(() => {}),
+        plateH1.decode().catch(() => {}),
+        cleanMounds(),
+      ]).then(() => {
+        clearTimeout(failsafe);
+        startIntro();
+      });
+    })();
+  </script>
+</body>
+</html>
