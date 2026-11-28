@@ -87,9 +87,9 @@ export default function Navbar() {
             onMouseEnter={() => setIsServicesOpen(true)}
             onMouseLeave={() => setIsServicesOpen(false)}
           >
-            <button
-              type="button"
-              onClick={() => setIsServicesOpen((prev) => !prev)}
+            <Link
+              href="/services"
+              onFocus={() => setIsServicesOpen(true)}
               className={`inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
                 isActive("/services")
                   ? "text-blue-600"
@@ -102,7 +102,7 @@ export default function Navbar() {
                   isServicesOpen ? "rotate-180 text-blue-600" : ""
                 }`}
               />
-            </button>
+            </Link>
 
             <AnimatePresence>
               {isServicesOpen && (

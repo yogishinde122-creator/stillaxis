@@ -52,8 +52,23 @@ export default function AdminEnquiriesPage() {
     }
   };
 
+  // Initial load (loading is already true, so no synchronous setState inside the effect)
   useEffect(() => {
-    fetchEnquiries();
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/enquiries");
+        const data = await res.json();
+        if (res.ok && !cancelled) {
+          setEnquiries(data.enquiries || []);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const updateStatus = async (id: string, status: Enquiry["status"]) => {

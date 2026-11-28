@@ -79,7 +79,7 @@ export const departments: DepartmentItem[] = [
     shortDescription:
       "24/7 intelligent website, WhatsApp, and voice agents grounded in your business knowledge to assist customers and qualify leads.",
     introduction:
-      "We design guarded conversational AI agents that answer customer questions accurately, support regional languages like Marathi and Hindi, and escalate complex queries to your human team.",
+      "We design guarded conversational AI agents that answer customer questions accurately, escalate complex queries to your human team, and are being extended to regional languages like Marathi and Hindi (in development).",
     iconName: "Bot",
     problemsWeSolve: [
       "Missed customer enquiries outside business hours",

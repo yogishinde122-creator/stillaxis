@@ -227,12 +227,12 @@ export default function HomePage() {
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-          className="flex w-max gap-10 whitespace-nowrap"
+          className="flex w-max whitespace-nowrap"
         >
           {[...techStack, ...techStack].map((tech, index) => (
             <span
               key={index}
-              className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-wide text-slate-500"
+              className="inline-flex shrink-0 items-center gap-2.5 pr-12 text-sm font-semibold tracking-wide text-slate-500"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
               {tech}

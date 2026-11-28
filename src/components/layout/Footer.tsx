@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { departments } from "@/config/services";
 
@@ -86,7 +86,21 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-                <span>{siteConfig.contact.email}</span>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="transition-colors hover:text-blue-600"
+                >
+                  {siteConfig.contact.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`}
+                  className="transition-colors hover:text-blue-600"
+                >
+                  {siteConfig.contact.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
@@ -102,7 +116,7 @@ export default function Footer() {
               href="/start-a-project"
               className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#0A192F] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
             >
-              Start a Project
+              Get a Quote
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>

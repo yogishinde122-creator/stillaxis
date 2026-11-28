@@ -30,7 +30,7 @@ const industries = [
   { name: "Manufacturing", desc: "Operations dashboards, demand forecasting systems, and internal reporting tools.", icon: Factory },
   { name: "Professional Services", desc: "Enquiry management, proposal workflows, and executive BI reporting.", icon: Briefcase },
   { name: "Startups", desc: "Rapid AI SaaS MVP engineering, scalable cloud backends, and product UI/UX.", icon: Rocket },
-  { name: "Small & Medium Businesses", desc: "Practical websites, Marathi/Hindi AI agents, and time-saving workflow automation.", icon: Store },
+  { name: "Small & Medium Businesses", desc: "Practical websites, AI agents (Marathi/Hindi in development), and time-saving workflow automation.", icon: Store },
 ];
 
 export default function IndustriesPage() {

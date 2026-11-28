@@ -77,7 +77,7 @@ export const departments: DepartmentItem[] = [
     slug: "ai-chatbots-agents",
     name: "AI Chatbots & Agents",
     shortDescription:
-      "24/7 website, WhatsApp, voice, and document-grounded AI assistants—including Marathi and Hindi support—to engage and qualify customers.",
+      "24/7 website, WhatsApp, voice, and document-grounded AI assistants to engage and qualify customers, with Marathi and Hindi support in development.",
     introduction:
       "We engineer guarded, context-aware AI chatbots and specialized business agents trained strictly on your approved knowledge base.",
     iconName: "Bot",
@@ -94,7 +94,7 @@ export const departments: DepartmentItem[] = [
     useCases: [
       "Website and WhatsApp lead qualification assistants",
       "Internal document Q&A bots for SOPs and rate cards",
-      "Regional Marathi & Hindi voice/WhatsApp receptionists",
+      "Regional Marathi & Hindi voice/WhatsApp receptionists (in development)",
     ],
     techStack: ["OpenAI API", "Gemini API", "Claude API", "Supabase pgvector", "Node.js"],
     faqs: [
@@ -553,7 +553,7 @@ export const services: ServiceItem[] = [
     title: "Marathi & Hindi Voice / WhatsApp AI Agents",
     shortDescription: "Regional-language AI agents that communicate naturally in Marathi, Hindi, and Hinglish over WhatsApp and voice.",
     problemSolved: "Bridges the language gap for Indian businesses serving regional and local customers.",
-    benefits: ["Natural Marathi & Hindi support", "Higher regional customer comfort", "24/7 local lead capture"],
+    benefits: ["Marathi & Hindi support (in development)", "Higher regional customer comfort", "24/7 local lead capture"],
     useCases: ["Pune/Maharashtra local businesses", "Regional healthcare & education", "Retail & real estate enquiries"],
     technologies: ["Gemini API", "WhatsApp API", "Voice AI", "Node.js"],
     status: "IN DEVELOPMENT",
