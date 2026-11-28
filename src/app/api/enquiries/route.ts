@@ -77,7 +77,7 @@ export async function POST(request: Request) {
           process.env.RESEND_FROM_EMAIL ||
           "Agency Enquiries <onboarding@resend.dev>";
 
-        await resend.emails.send({
+        const { error: sendError } = await resend.emails.send({
           from,
           to: adminEmail,
           replyTo: data.email,
@@ -96,10 +96,18 @@ export async function POST(request: Request) {
             <p><strong>Message:</strong><br/>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>
           `,
         });
+        // The Resend SDK returns errors instead of throwing, so check explicitly.
+        if (sendError) {
+          console.error("Resend email error:", sendError);
+        }
       } catch (emailError) {
         // The enquiry is already saved, so a failed notification should not fail the request.
         console.error("Resend email error:", emailError);
       }
+    } else {
+      console.warn(
+        "Email notification skipped: RESEND_API_KEY or ADMIN_NOTIFICATION_EMAIL is missing."
+      );
     }
 
     return NextResponse.json(
