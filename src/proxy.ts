@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_COOKIE, verifySessionToken } from "@/lib/adminSession";
 
-export function middleware(request: NextRequest) {
+// Next.js 16 renamed "middleware" to "proxy" (runs on the Node.js runtime).
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Login page and Login API are public
@@ -9,9 +11,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const sessionCookie = request.cookies.get("admin_session")?.value;
-  const expectedSecret = process.env.ADMIN_SESSION_SECRET || "default_secret";
-  const isAuthenticated = sessionCookie === expectedSecret;
+  const isAuthenticated = verifySessionToken(
+    request.cookies.get(ADMIN_COOKIE)?.value
+  );
 
   // Protect Admin API routes
   if (pathname.startsWith("/api/admin") && !isAuthenticated) {
@@ -20,8 +22,7 @@ export function middleware(request: NextRequest) {
 
   // Protect Admin UI pages
   if (pathname.startsWith("/admin") && !isAuthenticated) {
-    const loginUrl = new URL("/admin/login", request.url);
-    return NextResponse.redirect(loginUrl);
+    return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
   return NextResponse.next();

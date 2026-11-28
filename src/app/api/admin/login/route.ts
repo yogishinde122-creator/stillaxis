@@ -1,32 +1,54 @@
 import { NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE,
+  SESSION_MAX_AGE_SECONDS,
+  createSessionToken,
+  passwordMatches,
+} from "@/lib/adminSession";
+import { getClientIp, rateLimit } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   try {
+    // Max 5 login attempts per IP every 15 minutes
+    if (!rateLimit(`login:${getClientIp(request)}`, 5, 15 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Too many attempts. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     const { password } = await request.json();
     const adminPassword = process.env.ADMIN_PASSWORD;
-    const sessionSecret = process.env.ADMIN_SESSION_SECRET || "default_secret";
 
     if (!adminPassword) {
       return NextResponse.json(
-        { error: "ADMIN_PASSWORD is not configured in .env.local" },
+        { error: "Admin login is not configured on the server." },
         { status: 500 }
       );
     }
 
-    if (password !== adminPassword) {
+    if (typeof password !== "string" || !passwordMatches(password, adminPassword)) {
       return NextResponse.json(
         { error: "Invalid password. Please try again." },
         { status: 401 }
       );
     }
 
+    const token = createSessionToken();
+    if (!token) {
+      return NextResponse.json(
+        { error: "Admin login is not configured on the server." },
+        { status: 500 }
+      );
+    }
+
     const response = NextResponse.json({ success: true }, { status: 200 });
-    response.cookies.set("admin_session", sessionSecret, {
+    response.cookies.set(ADMIN_COOKIE, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7,
+      maxAge: SESSION_MAX_AGE_SECONDS,
     });
 
     return response;
@@ -37,7 +59,7 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const response = NextResponse.json({ success: true }, { status: 200 });
-  response.cookies.set("admin_session", "", {
+  response.cookies.set(ADMIN_COOKIE, "", {
     httpOnly: true,
     path: "/",
     maxAge: 0,
