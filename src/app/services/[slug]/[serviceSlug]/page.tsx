@@ -19,17 +19,17 @@ const serviceProcessSteps = [
   {
     step: "01",
     title: "Requirement Review",
-    desc: "We understand your workflow, inquiry flow, or data needs and map out the right setup.",
+    desc: "We study your workflow, inquiry flow, or data needs and map out a practical technical setup.",
   },
   {
     step: "02",
-    title: "Solution Design",
-    desc: "We configure the logic, interface, or integration tailored to how your team operates.",
+    title: "Custom Development & Setup",
+    desc: "We develop and configure the solution, logic, interface, or integration tailored to how your team operates.",
   },
   {
     step: "03",
     title: "QA & Verification",
-    desc: "We test functionality, error handling, and usability with human review before handoff.",
+    desc: "We test functionality, edge cases, and usability with human review before handoff.",
   },
   {
     step: "04",
@@ -109,9 +109,9 @@ export default async function IndividualServicePage({
               Our Solution Approach
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
-              {dept.introduction} We tailor {service.title} to your workflow
-              with clear structure, honest status visibility, and human quality
-              review.
+              {dept.introduction} We develop and tailor {service.title} to your
+              workflow with clear structure, honest status visibility, and human
+              quality review.
             </p>
           </div>
         </FadeIn>
