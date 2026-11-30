@@ -7,9 +7,32 @@ import { siteConfig } from "@/config/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://stillaxis.in";
+
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | ${siteConfig.tagline}`,
-  description: siteConfig.description,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: `${siteConfig.description} Offering AI Chatbot Development Pune, Business Automation Services Pune, Website Development Pune, Power BI Dashboard Services Pune, and CRM & Lead Management Services.`,
+  keywords: [
+    "AI Chatbot Development Pune",
+    "Business Automation Services Pune",
+    "Website Development Pune",
+    "Power BI Dashboard Services Pune",
+    "CRM & Lead Management Services",
+    "StillAxis",
+  ],
+  openGraph: {
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: SITE_URL,
+    siteName: siteConfig.name,
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
