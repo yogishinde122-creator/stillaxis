@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Layers } from "lucide-react";
 import {
   services,
   getDepartmentBySlug,
@@ -14,6 +14,29 @@ const statusStyles: Record<ServiceStatus, string> = {
   "IN DEVELOPMENT": "bg-amber-50 text-amber-700 border-amber-200",
   "COMING SOON": "bg-slate-100 text-slate-600 border-slate-200",
 };
+
+const serviceProcessSteps = [
+  {
+    step: "01",
+    title: "Requirement Review",
+    desc: "We understand your workflow, inquiry flow, or data needs and map out the right setup.",
+  },
+  {
+    step: "02",
+    title: "Solution Design",
+    desc: "We configure the logic, interface, or integration tailored to how your team operates.",
+  },
+  {
+    step: "03",
+    title: "QA & Verification",
+    desc: "We test functionality, error handling, and usability with human review before handoff.",
+  },
+  {
+    step: "04",
+    title: "Rollout & Guidance",
+    desc: "We launch your solution and walk your team through daily usage and next steps.",
+  },
+];
 
 export function generateStaticParams() {
   return services.map((s) => ({
@@ -46,6 +69,7 @@ export default async function IndividualServicePage({
           Back to {dept.name}
         </Link>
 
+        {/* Overview */}
         <FadeIn className="mt-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
@@ -66,26 +90,41 @@ export default async function IndividualServicePage({
           </p>
         </FadeIn>
 
-        {/* Problem Solved */}
+        {/* Business Problem & Our Solution */}
         <FadeIn
           delay={0.08}
-          className="mt-10 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
-          <h2 className="text-lg font-bold text-[#0A192F]">
-            Business Problem It Solves
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            {service.problemSolved}
-          </p>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#0A192F]">
+              Business Problem It Solves
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+              {service.problemSolved}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#0A192F]">
+              Our Solution Approach
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+              {dept.introduction} We tailor {service.title} to your workflow
+              with clear structure, honest status visibility, and human quality
+              review.
+            </p>
+          </div>
         </FadeIn>
 
-        {/* Benefits & Use Cases */}
+        {/* Key Benefits & Use Cases */}
         <FadeIn
           delay={0.14}
           className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-lg font-bold text-[#0A192F]">Key Benefits</h2>
+            <h2 className="text-lg font-bold text-[#0A192F]">
+              Key Features &amp; Benefits
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {service.benefits.map((b) => (
                 <li
@@ -114,6 +153,32 @@ export default async function IndividualServicePage({
           </div>
         </FadeIn>
 
+        {/* How It Works */}
+        <FadeIn delay={0.18} className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-2">
+            <Layers className="h-5 w-5 text-blue-600" />
+            <h2 className="text-lg font-bold text-[#0A192F]">How It Works</h2>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {serviceProcessSteps.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-slate-100 bg-slate-50/60 p-4"
+              >
+                <span className="text-xs font-bold text-blue-600">
+                  STEP {item.step}
+                </span>
+                <h3 className="mt-1 text-sm font-bold text-[#0A192F]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </FadeIn>
+
         {/* Technologies */}
         <FadeIn
           delay={0.2}
@@ -134,6 +199,27 @@ export default async function IndividualServicePage({
           </div>
         </FadeIn>
 
+        {/* Department FAQs */}
+        {dept.faqs.length > 0 && (
+          <FadeIn delay={0.22} className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-bold text-[#0A192F]">
+              Frequently Asked Questions
+            </h2>
+            <div className="mt-4 space-y-4">
+              {dept.faqs.map((faq) => (
+                <div key={faq.question} className="border-b border-slate-100 pb-4 last:border-b-0 last:pb-0">
+                  <h3 className="text-sm font-bold text-[#0A192F]">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        )}
+
         {/* CTA */}
         <FadeIn
           delay={0.24}
@@ -147,13 +233,21 @@ export default async function IndividualServicePage({
               Discuss your use case with our team and get a realistic plan.
             </p>
           </div>
-          <Link
-            href="/start-a-project"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500"
-          >
-            Get a Quote
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/start-a-project"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500"
+            >
+              Get a Quote
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-600 bg-transparent px-5 py-3 text-sm font-semibold text-white hover:border-slate-400"
+            >
+              Explore Our Services
+            </Link>
+          </div>
         </FadeIn>
       </div>
     </div>

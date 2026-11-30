@@ -15,6 +15,29 @@ const statusStyles: Record<ServiceStatus, string> = {
   "COMING SOON": "bg-slate-100 text-slate-600 border-slate-200",
 };
 
+const howItWorksSteps = [
+  {
+    step: "01",
+    title: "Discovery & Scope",
+    desc: "We review your current process, goals, and existing tools to define a clear, practical scope.",
+  },
+  {
+    step: "02",
+    title: "Architecture & Setup",
+    desc: "We structure the workflow, data model, or interface cleanly using proven cloud and AI tools.",
+  },
+  {
+    step: "03",
+    title: "Testing & Review",
+    desc: "We test edge cases, accuracy, and responsiveness with human quality checks before launch.",
+  },
+  {
+    step: "04",
+    title: "Launch & Support",
+    desc: "We deploy smoothly and provide ongoing guidance and maintenance as your needs evolve.",
+  },
+];
+
 export function generateStaticParams() {
   return departments.map((dept) => ({ slug: dept.slug }));
 }
@@ -44,7 +67,7 @@ export default async function DepartmentPage({
           Back to All Services
         </Link>
 
-        {/* Department Hero */}
+        {/* Department Hero / Overview */}
         <FadeIn className="mt-8 max-w-3xl">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
             Department {dept.number} • {deptServices.length} Services
@@ -54,6 +77,9 @@ export default async function DepartmentPage({
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             {dept.introduction}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            {dept.shortDescription}
           </p>
         </FadeIn>
 
@@ -128,6 +154,29 @@ export default async function DepartmentPage({
           </div>
         </FadeIn>
 
+        {/* How It Works */}
+        <FadeIn className="mt-16">
+          <h2 className="text-2xl font-bold text-[#0A192F]">How It Works</h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {howItWorksSteps.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <span className="text-xl font-extrabold text-blue-600/40">
+                  {item.step}
+                </span>
+                <h3 className="mt-2 text-base font-bold text-[#0A192F]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </FadeIn>
+
         {/* Tech Stack & Use Cases */}
         <FadeIn className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-8">
@@ -191,13 +240,21 @@ export default async function DepartmentPage({
               Tell us about your requirements and get a clear, tailored quote.
             </p>
           </div>
-          <Link
-            href="/start-a-project"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white hover:bg-blue-500"
-          >
-            Get a Quote
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/start-a-project"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white hover:bg-blue-500"
+            >
+              Get a Quote
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-600 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:border-slate-400"
+            >
+              Explore Our Services
+            </Link>
+          </div>
         </FadeIn>
       </div>
     </div>
