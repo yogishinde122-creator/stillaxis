@@ -13,7 +13,7 @@ import {
   Layers,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { FadeIn, StaggerCard, StaggerGrid } from "@/components/ui/Motion";
+import { FadeIn, PageHero, StaggerCard, StaggerGrid } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: `Sector Capabilities | ${siteConfig.name}`,
