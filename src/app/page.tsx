@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Users,
   CheckCircle2,
-  Cpu,
+  Code2,
   MessageSquare,
   LifeBuoy,
   Kanban,
@@ -64,7 +64,7 @@ const coreServices: CoreServiceCard[] = [
     id: "core-01",
     title: "AI Chatbots & Intelligent Assistants",
     description:
-      "Build intelligent conversational assistants that answer visitor questions, share service information, capture inquiries, and hand off complex requests smoothly.",
+      "We develop conversational assistants that answer visitor questions, share service information, capture inquiries, and hand off complex requests smoothly.",
     icon: Bot,
     status: "AVAILABLE",
     statusNote: "Marathi & Hindi support in development",
@@ -80,7 +80,7 @@ const coreServices: CoreServiceCard[] = [
     id: "core-02",
     title: "AI & Business Workflow Automation",
     description:
-      "Automate repetitive operational tasks by connecting your forms, spreadsheets, emails, and booking workflows into reliable systems.",
+      "We build and automate operational workflows that connect your forms, spreadsheets, emails, and booking steps into reliable systems.",
     icon: Workflow,
     status: "AVAILABLE",
     features: [
@@ -95,7 +95,7 @@ const coreServices: CoreServiceCard[] = [
     id: "core-03",
     title: "Website & Web Application Development",
     description:
-      "Design and develop fast, responsive websites and custom web applications that build credibility and convert visitors into inquiries.",
+      "We design and develop fast, responsive websites and custom web applications that build credibility and convert visitors into inquiries.",
     icon: Globe,
     status: "AVAILABLE",
     features: [
@@ -110,7 +110,7 @@ const coreServices: CoreServiceCard[] = [
     id: "core-04",
     title: "Data Analytics & Business Intelligence",
     description:
-      "Turn raw spreadsheets and operational records into clear Power BI dashboards, sales tracking, and actionable business reports.",
+      "We develop Power BI dashboards, structured reports, and sales tracking views from your spreadsheets and operational data.",
     icon: BarChart3,
     status: "AVAILABLE",
     features: [
@@ -125,7 +125,7 @@ const coreServices: CoreServiceCard[] = [
     id: "core-05",
     title: "CRM & Lead Management",
     description:
-      "Organize customer inquiries, track lead status across stages, and streamline follow-ups with structured pipeline visibility.",
+      "We are developing a lead and inquiry management solution to organize customer inquiries, track lead stages, and keep follow-ups structured.",
     icon: Kanban,
     status: "IN DEVELOPMENT",
     features: [
@@ -217,45 +217,45 @@ const processSteps = [
   },
   {
     step: "03",
-    title: "AI-Assisted Development",
-    desc: "We build modern websites, assistants, automations, and dashboards using clean TypeScript and cloud tools.",
+    title: "Custom Development & Engineering",
+    desc: "We develop your websites, workflows, assistants, and dashboards directly using clean code, databases, and automation tools.",
   },
   {
     step: "04",
     title: "Human Testing & Quality Assurance",
-    desc: "Every workflow, guardrail, and screen is manually reviewed for accuracy, security, and responsiveness.",
+    desc: "Every workflow, screen, and response is tested and reviewed carefully for accuracy, reliability, and usability.",
   },
   {
     step: "05",
     title: "Deployment & Integration",
-    desc: "We launch reliably on cloud infrastructure and connect smoothly with your existing operational tools.",
+    desc: "We launch your solution reliably on cloud hosting and connect it with your existing operational tools.",
   },
   {
     step: "06",
     title: "Ongoing Management & Support",
-    desc: "We monitor system health, refine workflows, and provide dependable human technical support.",
+    desc: "We maintain system stability, refine workflows as needs evolve, and provide direct technical support.",
   },
 ];
 
 const whyChooseUs = [
   {
     title: "Business-Focused Solutions",
-    desc: "Every system is built to simplify real operations and support measurable growth, not unnecessary complexity.",
+    desc: "Every system we build is designed to simplify real operations and support practical growth without unnecessary complexity.",
     icon: CheckCircle2,
   },
   {
-    title: "AI-Assisted Development",
-    desc: "Modern AI tooling accelerates engineering speed while keeping code clean, structured, and maintainable.",
-    icon: Cpu,
+    title: "Hands-On Custom Development",
+    desc: "We develop and customize your websites, automations, dashboards, and tools directly to fit your business needs.",
+    icon: Code2,
   },
   {
     title: "Human Quality Control",
-    desc: "Real engineers verify logic, data security, and assistant responses before anything goes live.",
+    desc: "We thoroughly test logic, data handling, and user flows ourselves before your solution goes live.",
     icon: Users,
   },
   {
     title: "Tailored Architecture",
-    desc: "Solutions are shaped around your exact workflows rather than forcing your team into rigid templates.",
+    desc: "Solutions are built around your actual workflows rather than forcing your team into rigid templates.",
     icon: Layers,
   },
   {
@@ -265,7 +265,7 @@ const whyChooseUs = [
   },
   {
     title: "Scalable Stack & Support",
-    desc: "Engineered with Next.js, Supabase, and modern automation tools backed by ongoing technical support.",
+    desc: "Built with Next.js, Supabase, n8n, and Power BI with dependable ongoing support.",
     icon: LifeBuoy,
   },
 ];
@@ -321,8 +321,8 @@ export default function HomePage() {
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600"
           >
             From intelligent chatbots and business automation to modern websites
-            and data-driven solutions, StillAxis helps businesses simplify
-            operations and grow with technology.
+            and data-driven solutions, StillAxis develops practical systems that
+            simplify operations and support business growth.
           </motion.p>
 
           <motion.div
@@ -378,8 +378,8 @@ export default function HomePage() {
               Our Core Services
             </h2>
             <p className="mt-3 text-slate-600">
-              Practical digital solutions designed to simplify operations,
-              improve customer engagement and support business growth.
+              Practical digital solutions we develop to simplify operations,
+              improve customer engagement, and support business growth.
             </p>
           </div>
 
@@ -468,8 +468,8 @@ export default function HomePage() {
                 All Services Across 7 Departments
               </h2>
               <p className="mt-2 text-sm text-slate-600">
-                Explore our full catalogue of 52 AI, software, automation, and
-                data capabilities organized by specialized department.
+                Explore our full catalogue of 52 web, software, automation,
+                assistant, and data services organized by department.
               </p>
             </div>
             <Link
@@ -566,8 +566,8 @@ export default function HomePage() {
                 Projects &amp; Demos
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600">
-                Internal demos and concept builds with honest status labels—not
-                client case studies or fabricated metrics.
+                Internal demos and concept builds we develop with honest status
+                labels—not client case studies or fabricated metrics.
               </p>
             </div>
             <Link
