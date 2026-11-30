@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "StillAxis",
-  tagline: "AI-Powered. Human-Managed.",
+  tagline: "Build. Automate. Grow.",
   description:
-    "We use advanced AI technologies to design, develop and deliver intelligent business solutions, while maintaining human responsibility, quality control, client communication and ongoing support.",
+    "StillAxis builds modern digital solutions that help businesses simplify operations, improve customer engagement, and grow through websites, intelligent assistants, workflow automation, and data solutions.",
   contact: {
-    email: "hello@stillaxis.in",
+    email: "yogesh2324006@gmail.com",
     phone: "+91 7387147337",
     location: "Pune, Maharashtra, India",
     hours: "Mon - Sat, 10:00 AM - 7:00 PM IST",

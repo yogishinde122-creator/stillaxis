@@ -11,15 +11,6 @@ import {
   Sparkles,
   Compass,
   Layers,
-  GraduationCap,
-  Stethoscope,
-  ShoppingBag,
-  Landmark,
-  Building2,
-  Factory,
-  Briefcase,
-  Rocket,
-  Store,
   ShieldCheck,
   Users,
   CheckCircle2,
@@ -27,12 +18,10 @@ import {
   MessageSquare,
   LifeBuoy,
   FolderOpen,
+  Kanban,
+  Check,
 } from "lucide-react";
-import {
-  departments,
-  getFeaturedServices,
-  getServicesByDepartment,
-} from "@/config/services";
+import { departments, getServicesByDepartment } from "@/config/services";
 import type { DepartmentIconName, ServiceStatus } from "@/types/agency";
 
 const iconMap: Record<DepartmentIconName, React.ElementType> = {
@@ -51,6 +40,96 @@ const statusStyles: Record<ServiceStatus, string> = {
   "COMING SOON": "bg-slate-100 text-slate-600 border-slate-200",
 };
 
+interface CoreServiceCard {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ElementType;
+  status: ServiceStatus;
+  statusNote?: string;
+  features: string[];
+  learnMoreHref: string;
+}
+
+const coreServices: CoreServiceCard[] = [
+  {
+    id: "core-01",
+    title: "AI Chatbots & Intelligent Assistants",
+    description:
+      "Build intelligent conversational assistants that answer visitor questions, share service information, capture inquiries, and hand off complex requests smoothly.",
+    icon: Bot,
+    status: "AVAILABLE",
+    statusNote: "Marathi & Hindi support in development",
+    features: [
+      "Website AI Chatbots & FAQ Automation",
+      "Guided Service Information & Inquiry Assistance",
+      "24/7 Lead Collection & Human Handover",
+      "Marathi & Hindi Assistants (In Development)",
+    ],
+    learnMoreHref: "/services/ai-chatbots-agents",
+  },
+  {
+    id: "core-02",
+    title: "AI & Business Workflow Automation",
+    description:
+      "Automate repetitive operational tasks by connecting your forms, spreadsheets, emails, and booking workflows into reliable systems.",
+    icon: Workflow,
+    status: "AVAILABLE",
+    features: [
+      "Inquiry & Lead Follow-Up Automation",
+      "Google Sheets & Automated Email Workflows",
+      "Appointment & Booking Scheduling Flows",
+      "n8n & Custom API Integrations",
+    ],
+    learnMoreHref: "/services/ai-automation",
+  },
+  {
+    id: "core-03",
+    title: "Website & Web Application Development",
+    description:
+      "Design and develop fast, responsive websites and custom web applications that build credibility and convert visitors into inquiries.",
+    icon: Globe,
+    status: "AVAILABLE",
+    features: [
+      "Business & Lead-Generation Websites",
+      "High-Conversion Landing Pages & E-commerce",
+      "Custom Web Applications & Portals",
+      "Modern Frontend & API Integrations",
+    ],
+    learnMoreHref: "/services/ai-web-development",
+  },
+  {
+    id: "core-04",
+    title: "Data Analytics & Business Intelligence",
+    description:
+      "Turn raw spreadsheets and operational records into clear Power BI dashboards, sales tracking, and actionable business reports.",
+    icon: BarChart3,
+    status: "AVAILABLE",
+    features: [
+      "Interactive Power BI & Excel Dashboards",
+      "Sales, Revenue & Lead Funnel Analysis",
+      "Automated Business & KPI Reporting",
+      "Data Cleaning & Structured Visualization",
+    ],
+    learnMoreHref: "/services/ai-data-analytics",
+  },
+  {
+    id: "core-05",
+    title: "CRM & Lead Management",
+    description:
+      "Organize customer inquiries, track lead status across stages, and streamline follow-ups with structured pipeline visibility.",
+    icon: Kanban,
+    status: "IN DEVELOPMENT",
+    features: [
+      "Centralized Lead & Inquiry Tracking",
+      "Structured Follow-Up Workflows",
+      "Sales Pipeline & Status Management",
+      "Operational & Customer Dashboards",
+    ],
+    learnMoreHref: "/services/ai-web-development/custom-crm-erp-development",
+  },
+];
+
 const techStack = [
   "Next.js",
   "React",
@@ -66,86 +145,73 @@ const techStack = [
   "Vercel",
 ];
 
-const industries = [
-  { name: "Education", icon: GraduationCap },
-  { name: "Healthcare", icon: Stethoscope },
-  { name: "Retail & E-commerce", icon: ShoppingBag },
-  { name: "Finance & Accounting", icon: Landmark },
-  { name: "Real Estate", icon: Building2 },
-  { name: "Manufacturing", icon: Factory },
-  { name: "Professional Services", icon: Briefcase },
-  { name: "Startups", icon: Rocket },
-  { name: "Small & Medium Businesses", icon: Store },
-];
-
 const processSteps = [
   {
     step: "01",
     title: "Understand Business Requirements",
-    desc: "We study your operational bottlenecks, goals, and existing systems before proposing any technology.",
+    desc: "We study your operational bottlenecks, goals, and existing workflows before recommending any technology.",
   },
   {
     step: "02",
     title: "Strategy & Solution Planning",
-    desc: "We define a clear architecture, database schema, timeline, and realistic scope tailored to your budget.",
+    desc: "We define a clear architecture, database structure, timeline, and practical scope aligned with your budget.",
   },
   {
     step: "03",
     title: "AI-Assisted Development",
-    desc: "We engineer modern software, AI agents, and dashboards using clean TypeScript and cloud infrastructure.",
+    desc: "We build modern websites, assistants, automations, and dashboards using clean TypeScript and cloud tools.",
   },
   {
     step: "04",
     title: "Human Testing & Quality Assurance",
-    desc: "Every workflow, guardrail, and interface is manually verified for accuracy, security, and responsiveness.",
+    desc: "Every workflow, guardrail, and screen is manually reviewed for accuracy, security, and responsiveness.",
   },
   {
     step: "05",
     title: "Deployment & Integration",
-    desc: "We launch to production on reliable cloud platforms and connect smoothly with your existing tools.",
+    desc: "We launch reliably on cloud infrastructure and connect smoothly with your existing operational tools.",
   },
   {
     step: "06",
     title: "Ongoing Management & Support",
-    desc: "We monitor performance, refine AI workflows, and provide continuous human technical support.",
+    desc: "We monitor system health, refine workflows, and provide dependable human technical support.",
   },
 ];
 
 const whyChooseUs = [
   {
     title: "Business-Focused Solutions",
-    desc: "Every system is designed to solve measurable operational problems, not just showcase trends.",
-    icon: Briefcase,
+    desc: "Every system is built to simplify real operations and support measurable growth, not unnecessary complexity.",
+    icon: CheckCircle2,
   },
   {
     title: "AI-Assisted Development",
-    desc: "Modern AI tooling accelerates engineering speed while keeping architecture clean and maintainable.",
+    desc: "Modern AI tooling accelerates engineering speed while keeping code clean, structured, and maintainable.",
     icon: Cpu,
   },
   {
     title: "Human Quality Control",
-    desc: "Real engineers review code, security policies, and AI outputs before anything reaches your users.",
+    desc: "Real engineers verify logic, data security, and assistant responses before anything goes live.",
     icon: Users,
   },
   {
-    title: "Custom Solutions",
-    desc: "Tailored to your exact workflows rather than forcing your team into rigid templates.",
-    icon: CheckCircle2,
+    title: "Tailored Architecture",
+    desc: "Solutions are shaped around your exact workflows rather than forcing your team into rigid templates.",
+    icon: Layers,
   },
   {
     title: "Transparent Communication",
-    desc: "Honest timelines, clear milestones, and direct access to the people building your platform.",
+    desc: "Honest timelines, clear deliverables, and direct communication at every stage of your project.",
     icon: MessageSquare,
   },
   {
-    title: "Scalable Architecture & Support",
-    desc: "Built on PostgreSQL, Supabase, and Next.js with ongoing human support as your business grows.",
+    title: "Scalable Stack & Support",
+    desc: "Engineered with Next.js, Supabase, and modern automation tools backed by ongoing technical support.",
     icon: LifeBuoy,
   },
 ];
 
 export default function HomePage() {
-  const featuredServices = getFeaturedServices();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -174,7 +240,7 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-blue-700 shadow-sm"
           >
             <Sparkles className="h-3.5 w-3.5 text-violet-600" />
-            AI-Powered. Human-Managed.
+            Build. Automate. Grow.
           </motion.div>
 
           <motion.h1
@@ -183,7 +249,7 @@ export default function HomePage() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-[#0A192F] sm:text-5xl lg:text-6xl"
           >
-            We Build Intelligent Solutions That{" "}
+            We Build Intelligent Digital Solutions That{" "}
             <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
               Move Businesses Forward.
             </span>
@@ -195,8 +261,9 @@ export default function HomePage() {
             transition={{ duration: 0.55, delay: 0.2 }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600"
           >
-            From AI Automation and Intelligent Chatbots to Modern Software, Data
-            Intelligence and Scalable Digital Products.
+            From intelligent chatbots and business automation to modern websites
+            and data-driven solutions, StillAxis helps businesses simplify
+            operations and grow with technology.
           </motion.p>
 
           <motion.div
@@ -209,7 +276,7 @@ export default function HomePage() {
               href="/start-a-project"
               className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-blue-700"
             >
-              Start Your Project
+              Get a Quote
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -241,29 +308,28 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* SECTION 3: OUR CORE SERVICES (7 DEPARTMENTS) */}
-      <section className="py-24">
+      {/* SECTION 3: OUR CORE SERVICES (5 FINALIZED SERVICES) */}
+      <section id="core-services" className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              7 Core Departments
+              Focused Capabilities
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
               Our Core Services
             </h2>
             <p className="mt-3 text-slate-600">
-              52 specialized AI and digital capabilities organized across seven
-              dedicated technology departments.
+              Practical digital solutions designed to simplify operations,
+              improve customer engagement and support business growth.
             </p>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {departments.map((dept, index) => {
-              const Icon = iconMap[dept.iconName];
-              const count = getServicesByDepartment(dept.slug).length;
+          <div className="mt-16 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {coreServices.map((service, index) => {
+              const Icon = service.icon;
               return (
                 <motion.div
-                  key={dept.slug}
+                  key={service.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -271,29 +337,59 @@ export default function HomePage() {
                   className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                         <Icon className="h-6 w-6" />
                       </div>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                        {count} Services
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusStyles[service.status]}`}
+                      >
+                        {service.status}
                       </span>
                     </div>
+
                     <h3 className="mt-5 text-lg font-bold text-[#0A192F]">
-                      {dept.name}
+                      {service.title}
                     </h3>
+
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                      {dept.shortDescription}
+                      {service.description}
                     </p>
+
+                    {service.statusNote && (
+                      <p className="mt-2 text-xs font-medium text-amber-700">
+                        Note: {service.statusNote}
+                      </p>
+                    )}
+
+                    <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                      {service.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2 text-xs font-medium text-slate-700"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <Link
-                    href={`/services/${dept.slug}`}
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-violet-600"
-                  >
-                    Explore Department
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                    <Link
+                      href={service.learnMoreHref}
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 transition-colors hover:text-blue-600"
+                    >
+                      Learn More
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href="/start-a-project"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                    >
+                      Get a Quote
+                    </Link>
+                  </div>
                 </motion.div>
               );
             })}
@@ -301,83 +397,63 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: FEATURED SERVICES */}
+      {/* SECTION 4: ALL SERVICES (7 DEPARTMENTS / 52 CAPABILITIES) */}
       <section className="border-y border-slate-100 bg-slate-50/70 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
+            <div className="max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
-                Highlighted Capabilities
+                Complete Service Catalogue
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
-                Featured Services
+                All Services Across 7 Departments
               </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Explore our full catalogue of 52 AI, software, automation, and
+                data capabilities organized by specialized department.
+              </p>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-violet-600"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 transition-colors hover:border-blue-300 hover:text-violet-600"
             >
-              Browse All 52 Services <ArrowRight className="h-4 w-4" />
+              View All 52 Services <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredServices.map((srv) => (
-              <div
-                key={srv.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div>
-                  <span
-                    className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusStyles[srv.status]}`}
-                  >
-                    {srv.status}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[#0A192F]">
-                    {srv.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {srv.shortDescription}
-                  </p>
-                </div>
-                <Link
-                  href={`/services/${srv.departmentSlug}/${srv.slug}`}
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-violet-600"
-                >
-                  View Details <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: INDUSTRIES WE SERVE */}
-      <section className="py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              Domain Focus
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
-              Industries We Serve
-            </h2>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind) => {
-              const Icon = ind.icon;
+            {departments.map((dept) => {
+              const Icon = iconMap[dept.iconName];
+              const count = getServicesByDepartment(dept.slug).length;
               return (
                 <div
-                  key={ind.name}
-                  className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-blue-200"
+                  key={dept.slug}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-                    <Icon className="h-5 w-5" />
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                        {count} Services
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-[#0A192F]">
+                      {dept.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {dept.shortDescription}
+                    </p>
                   </div>
-                  <span className="text-sm font-bold text-[#0A192F]">
-                    {ind.name}
-                  </span>
+
+                  <Link
+                    href={`/services/${dept.slug}`}
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-violet-600"
+                  >
+                    Explore Department
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
               );
             })}
@@ -385,8 +461,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: HOW WE WORK */}
-      <section className="border-y border-slate-100 bg-slate-50/70 py-24">
+      {/* SECTION 5: HOW WE WORK */}
+      <section className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
@@ -418,16 +494,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7: FEATURED PROJECTS (Honest Empty State) */}
-      <section className="py-24">
+      {/* SECTION 6: PROJECTS & DEMOS PREVIEW */}
+      <section className="border-y border-slate-100 bg-slate-50/70 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-                Portfolio
+                Solution Blueprints
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
-                Featured Projects
+                Projects &amp; Demos
               </h2>
             </div>
             <Link
@@ -438,38 +514,46 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-10 text-center">
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
               <FolderOpen className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-[#0A192F]">
-              Client Case Studies Coming Soon
+              Working Demos &amp; Reference Architectures
             </h3>
             <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-              We publish only verified, real-world client projects—never
-              fabricated metrics or placeholder testimonials. Explore our
-              service capabilities or request a live architecture demo.
+              We present only verified demos and honest development stages—never
+              fabricated metrics or placeholder testimonials. Explore our solution
+              concepts or request a tailored walkthrough.
             </p>
-            <Link
-              href="/start-a-project"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-[#0A192F] hover:border-blue-300"
-            >
-              Request a Capability Demo
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/start-a-project"
+                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              >
+                Get a Quote
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-[#0A192F] hover:border-blue-300"
+              >
+                Explore Our Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: WHY CHOOSE US */}
-      <section className="border-t border-slate-100 bg-slate-50/70 py-24">
+      {/* SECTION 7: WHY CHOOSE US */}
+      <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
               Our Advantage
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
-              Why Choose Us
+              Why Choose StillAxis
             </h2>
           </div>
 
@@ -497,8 +581,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 9: FINAL CTA */}
-      <section className="bg-white py-20">
+      {/* SECTION 8: FINAL CTA */}
+      <section className="bg-white pb-24 pt-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-[#0A192F] px-8 py-16 text-center text-white shadow-xl sm:px-16">
             <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-600/30 blur-3xl" />
@@ -507,22 +591,28 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-blue-300">
                 <ShieldCheck className="h-4 w-4" />
-                AI-Powered. Human-Managed.
+                Build. Automate. Grow.
               </div>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Ready to Transform Your Business?
+                Ready to Simplify Operations and Grow?
               </h2>
               <p className="mt-4 text-base text-slate-300">
-                Share your goals and we will map out a practical, scalable
-                roadmap for your next digital or AI initiative.
+                Tell us what you want to build or automate, and we will map out
+                a practical solution tailored to your workflow.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/start-a-project"
                   className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
                 >
-                  Let&apos;s Discuss Your Project
+                  Get a Quote
                   <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-transparent px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-slate-400"
+                >
+                  Explore Our Services
                 </Link>
               </div>
             </div>
