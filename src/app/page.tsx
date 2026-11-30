@@ -17,9 +17,9 @@ import {
   Cpu,
   MessageSquare,
   LifeBuoy,
-  FolderOpen,
   Kanban,
   Check,
+  FolderOpen,
 } from "lucide-react";
 import { departments, getServicesByDepartment } from "@/config/services";
 import type { DepartmentIconName, ServiceStatus } from "@/types/agency";
@@ -38,6 +38,14 @@ const statusStyles: Record<ServiceStatus, string> = {
   AVAILABLE: "bg-emerald-50 text-emerald-700 border-emerald-200",
   "IN DEVELOPMENT": "bg-amber-50 text-amber-700 border-amber-200",
   "COMING SOON": "bg-slate-100 text-slate-600 border-slate-200",
+};
+
+type DemoBadgeStatus = "Working Demo" | "In Development" | "Planned";
+
+const demoStatusStyles: Record<DemoBadgeStatus, string> = {
+  "Working Demo": "bg-emerald-50 text-emerald-700 border-emerald-200",
+  "In Development": "bg-amber-50 text-amber-700 border-amber-200",
+  Planned: "bg-slate-100 text-slate-600 border-slate-200",
 };
 
 interface CoreServiceCard {
@@ -128,6 +136,57 @@ const coreServices: CoreServiceCard[] = [
     ],
     learnMoreHref: "/services/ai-web-development/custom-crm-erp-development",
   },
+];
+
+const homepageProjectConcepts: Array<{
+  title: string;
+  status: DemoBadgeStatus;
+  summary: string;
+  tech: string;
+}> = [
+  {
+    title: "Coaching-style AI Assistant Demo",
+    status: "Working Demo",
+    summary:
+      "Answers common course/service questions, captures inquiries, and supports smooth human handover (Marathi/Hindi in development).",
+    tech: "Next.js • TypeScript • LLM APIs",
+  },
+  {
+    title: "Inquiry Automation Workflow",
+    status: "Working Demo",
+    summary:
+      "Connects incoming inquiries with spreadsheets, email notifications, and structured follow-up triggers.",
+    tech: "n8n • Webhooks • Sheets • Resend",
+  },
+  {
+    title: "Power BI Business Dashboard",
+    status: "Working Demo",
+    summary:
+      "Turns sales, inquiry, and operational spreadsheets into clean visual charts and KPI summaries.",
+    tech: "Power BI • Excel • SQL",
+  },
+  {
+    title: "Business Website Demo",
+    status: "Working Demo",
+    summary:
+      "Responsive business website architecture with clear service sections and inquiry conversion flows.",
+    tech: "Next.js • React • Tailwind CSS",
+  },
+  {
+    title: "CRM Demo",
+    status: "In Development",
+    summary:
+      "Lead tracking, follow-up stages, and pipeline overview concept currently in active development.",
+    tech: "Next.js • PostgreSQL • Supabase",
+  },
+];
+
+const startingFromItems = [
+  { name: "AI Chatbot", price: "₹2,999" },
+  { name: "Business Automation", price: "₹2,499" },
+  { name: "Business Website", price: "₹4,999" },
+  { name: "Power BI Dashboard", price: "₹2,499" },
+  { name: "CRM (In Development)", price: "₹3,999" },
 ];
 
 const techStack = [
@@ -494,59 +553,115 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: PROJECTS & DEMOS PREVIEW */}
+      {/* SECTION 6: PROJECT CONCEPTS & DEMOS */}
       <section className="border-y border-slate-100 bg-slate-50/70 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-                Solution Blueprints
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-blue-600">
+                <FolderOpen className="h-3.5 w-3.5" />
+                Demos &amp; Solution Concepts
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
                 Projects &amp; Demos
               </h2>
+              <p className="mt-2 max-w-2xl text-sm text-slate-600">
+                Internal demos and concept builds with honest status labels—not
+                client case studies or fabricated metrics.
+              </p>
             </div>
             <Link
               href="/projects"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-violet-600"
             >
-              Visit Projects Page <ArrowRight className="h-4 w-4" />
+              View All Concepts &amp; Pricing <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-              <FolderOpen className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-[#0A192F]">
-              Working Demos &amp; Reference Architectures
-            </h3>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-              We present only verified demos and honest development stages—never
-              fabricated metrics or placeholder testimonials. Explore our solution
-              concepts or request a tailored walkthrough.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/start-a-project"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {homepageProjectConcepts.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
-                Get a Quote
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-[#0A192F] hover:border-blue-300"
-              >
-                Explore Our Services
-              </Link>
-            </div>
+                <div>
+                  <span
+                    className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${demoStatusStyles[item.status]}`}
+                  >
+                    {item.status}
+                  </span>
+                  <h3 className="mt-3 text-base font-bold text-[#0A192F]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {item.summary}
+                  </p>
+                </div>
+                <p className="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                  {item.tech}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: WHY CHOOSE US */}
+      {/* SECTION 7: STARTING FROM PRICING */}
       <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
+                Transparent Base Estimates
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
+                Starting From Pricing
+              </h2>
+            </div>
+            <Link
+              href="/projects#pricing"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-violet-600"
+            >
+              See Package Tiers <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {startingFromItems.map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Starting From
+                  </p>
+                  <p className="mt-2 text-2xl font-extrabold text-[#0A192F]">
+                    {item.price}
+                  </p>
+                  <h3 className="mt-2 text-sm font-bold text-[#0A192F]">
+                    {item.name}
+                  </h3>
+                </div>
+                <Link
+                  href="/start-a-project"
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-violet-600"
+                >
+                  Get a Quote <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-xs text-slate-600">
+            Final pricing depends on project requirements, integrations, hosting
+            and third-party service costs.
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 8: WHY CHOOSE US */}
+      <section className="border-t border-slate-100 bg-slate-50/70 py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
@@ -581,8 +696,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 8: FINAL CTA */}
-      <section className="bg-white pb-24 pt-6">
+      {/* SECTION 9: FINAL CTA */}
+      <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-[#0A192F] px-8 py-16 text-center text-white shadow-xl sm:px-16">
             <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-600/30 blur-3xl" />

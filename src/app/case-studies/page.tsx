@@ -5,7 +5,8 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Case Studies | ${siteConfig.name}`,
-  description: "Real-world architecture breakdowns and verified outcomes.",
+  description:
+    "Verified architecture breakdowns and solution concepts—never synthetic case studies or fabricated metrics.",
 };
 
 export default function CaseStudiesPage() {
@@ -13,14 +14,14 @@ export default function CaseStudiesPage() {
     <div className="bg-white py-20 text-[#0A192F]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
-          Deep Dives
+          Verified Breakdowns
         </span>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
           Case Studies
         </h1>
         <p className="mt-4 max-w-2xl text-slate-600">
-          Detailed problem-to-solution breakdowns published only for real,
-          verified engagements.
+          We publish case studies only for verified engagements—never fake
+          clients, testimonials, or fabricated results.
         </p>
 
         <div className="mt-14 rounded-3xl border border-dashed border-slate-300 bg-slate-50/70 p-12 text-center">
@@ -31,15 +32,24 @@ export default function CaseStudiesPage() {
             No Published Case Studies Yet
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-slate-600">
-            We do not publish synthetic case studies. Check back soon or reach
-            out to discuss how we would architect a solution for your business.
+            Explore our working demos and solution concepts on the Projects
+            page, browse our services, or share your requirements to discuss a
+            tailored build.
           </p>
-          <Link
-            href="/start-a-project"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
-          >
-            Start a Conversation <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/start-a-project"
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              Get a Quote <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0A192F] hover:border-blue-300"
+            >
+              Explore Our Services
+            </Link>
+          </div>
         </div>
       </div>
     </div>
