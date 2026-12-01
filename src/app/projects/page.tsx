@@ -19,6 +19,7 @@ interface ProjectConcept {
   solution: string;
   features: string[];
   tech: string[];
+  demoHref?: string;
 }
 
 const statusBadgeStyles: Record<DemoStatus, string> = {
@@ -43,11 +44,12 @@ const projectConcepts: ProjectConcept[] = [
       "Marathi & Hindi support (In Development)",
     ],
     tech: ["Next.js", "TypeScript", "LLM APIs", "Tailwind CSS"],
+    demoHref: "/demo/chatbot",
   },
   {
     id: "proj-02",
     title: "Inquiry Automation Workflow",
-    status: "Working Demo",
+    status: "In Development",
     problem:
       "Manual copying of form submissions into spreadsheets and delayed follow-up emails slow down response times.",
     solution:
@@ -63,7 +65,7 @@ const projectConcepts: ProjectConcept[] = [
   {
     id: "proj-03",
     title: "Power BI Business Dashboard",
-    status: "Working Demo",
+    status: "In Development",
     problem:
       "Scattered sales and inquiry spreadsheets make it hard to spot trends, conversion drop-offs, or monthly performance at a glance.",
     solution:
@@ -79,7 +81,7 @@ const projectConcepts: ProjectConcept[] = [
   {
     id: "proj-04",
     title: "Business Website Demo",
-    status: "Working Demo",
+    status: "In Development",
     problem:
       "Outdated or slow websites fail to communicate value clearly or convert visitors into actionable leads.",
     solution:
@@ -253,6 +255,15 @@ export default function ProjectsPage() {
                     </span>
                   ))}
                 </div>
+
+                {item.demoHref && (
+                  <Link
+                    href={item.demoHref}
+                    className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
+                  >
+                    Try the live demo <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
 
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
