@@ -65,3 +65,7 @@ npm run build
 1. Push the code to the `main` branch on GitHub.
 2. Import the repository into Vercel and configure all 7 environment variables.
 3. Deploy the project and test `/start-a-project`, email delivery, and `/admin/login` on the live URL.
+## Demos
+
+- `/demo/chatbot`: AI chatbot demo (Gemini with rule-based fallback), sample business data.
+- `/demo/crm`: Inquiry & CRM pipeline demo. Sample data only; nothing is stored or sent.

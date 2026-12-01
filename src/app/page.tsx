@@ -154,6 +154,14 @@ const homepageProjectConcepts: Array<{
     href: "/demo/chatbot",
   },
   {
+    title: "Inquiry & CRM Pipeline Demo",
+    status: "Working Demo",
+    summary:
+      "Interactive lead pipeline: capture inquiries, move leads through stages and preview follow-ups (sample data only).",
+    tech: "Next.js • TypeScript • Tailwind CSS",
+    href: "/demo/crm",
+  },
+  {
     title: "Inquiry Automation Workflow",
     status: "In Development",
     summary:

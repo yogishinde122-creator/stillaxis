@@ -47,6 +47,23 @@ const projectConcepts: ProjectConcept[] = [
     demoHref: "/demo/chatbot",
   },
   {
+    id: "proj-crm",
+    title: "Inquiry & CRM Pipeline Demo",
+    status: "Working Demo",
+    problem:
+      "Inquiries arrive from the website, WhatsApp and Instagram, and without one pipeline some leads are simply forgotten.",
+    solution:
+      "An interactive lead pipeline demo: capture an inquiry, drag leads through stages, preview follow-up messages and watch conversion numbers update. Uses sample data only; nothing is saved or sent.",
+    features: [
+      "Drag-and-drop pipeline stages",
+      "Lead capture form with validation",
+      "Follow-up message preview",
+      "Live conversion and follow-up stats",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    demoHref: "/demo/crm",
+  },
+  {
     id: "proj-02",
     title: "Inquiry Automation Workflow",
     status: "In Development",
