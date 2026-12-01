@@ -20,14 +20,17 @@ type GeminiResponse = {
   candidates?: { content?: { parts?: { text?: string }[] } }[];
 };
 
-async function askGemini(
+type GeminiResult = { text: string | null; status: number };
+
+async function callGemini(
   apiKey: string,
+  model: string,
   system: string,
-  messages: { role: "user" | "assistant"; content: string }[]
-): Promise<string | null> {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  messages: { role: "user" | "assistant"; content: string }[],
+  lowThinking: boolean
+): Promise<GeminiResult> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 25000);
 
   try {
     const res = await fetch(
@@ -41,26 +44,47 @@ async function askGemini(
             role: m.role === "assistant" ? "model" : "user",
             parts: [{ text: m.content }],
           })),
-          generationConfig: { temperature: 0.3, maxOutputTokens: 400 },
+          generationConfig: {
+            temperature: 0.3,
+            // Thinking tokens count toward this limit, so keep it generous.
+            maxOutputTokens: 2048,
+            // A short FAQ-style chat does not need deep reasoning: keep it fast and cheap.
+            ...(lowThinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+          },
         }),
         signal: controller.signal,
       }
     );
 
     if (!res.ok) {
-      console.error("Gemini API error:", res.status, (await res.text()).slice(0, 300));
-      return null;
+      console.error("Gemini API error:", model, res.status, (await res.text()).slice(0, 300));
+      return { text: null, status: res.status };
     }
 
     const data = (await res.json()) as GeminiResponse;
     const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim();
-    return text || null;
+    return { text: text || null, status: res.status };
   } catch (error) {
     console.error("Gemini request failed:", error);
-    return null;
+    return { text: null, status: 0 };
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function askGemini(
+  apiKey: string,
+  system: string,
+  messages: { role: "user" | "assistant"; content: string }[]
+): Promise<string | null> {
+  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+
+  let result = await callGemini(apiKey, model, system, messages, true);
+  // If the model rejects the thinking setting (HTTP 400), retry once without it.
+  if (!result.text && result.status === 400) {
+    result = await callGemini(apiKey, model, system, messages, false);
+  }
+  return result.text;
 }
 
 export async function POST(request: Request) {
