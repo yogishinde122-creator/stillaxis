@@ -30,7 +30,7 @@ async function callGemini(
   lowThinking: boolean
 ): Promise<GeminiResult> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
+  const timer = setTimeout(() => controller.abort(), 12000);
 
   try {
     const res = await fetch(
@@ -77,14 +77,25 @@ async function askGemini(
   system: string,
   messages: { role: "user" | "assistant"; content: string }[]
 ): Promise<string | null> {
-  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+  // Try the configured model first, then stable fallbacks if it is busy or unavailable.
+  const models = Array.from(
+    new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean))
+  ) as string[];
 
-  let result = await callGemini(apiKey, model, system, messages, true);
-  // If the model rejects the thinking setting (HTTP 400), retry once without it.
-  if (!result.text && result.status === 400) {
-    result = await callGemini(apiKey, model, system, messages, false);
+  for (const model of models) {
+    let result = await callGemini(apiKey, model, system, messages, true);
+    // If the model rejects the thinking setting (HTTP 400), retry once without it.
+    if (!result.text && result.status === 400) {
+      result = await callGemini(apiKey, model, system, messages, false);
+    }
+    // Busy / temporary errors: one quick retry on the same model.
+    if (!result.text && (result.status === 503 || result.status === 500)) {
+      await new Promise((r) => setTimeout(r, 600));
+      result = await callGemini(apiKey, model, system, messages, true);
+    }
+    if (result.text) return result.text;
   }
-  return result.text;
+  return null;
 }
 
 export async function POST(request: Request) {
