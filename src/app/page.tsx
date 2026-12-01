@@ -143,6 +143,7 @@ const homepageProjectConcepts: Array<{
   status: DemoBadgeStatus;
   summary: string;
   tech: string;
+  href?: string;
 }> = [
   {
     title: "Coaching-style AI Assistant Demo",
@@ -150,24 +151,25 @@ const homepageProjectConcepts: Array<{
     summary:
       "Answers common course/service questions, captures inquiries, and supports smooth human handover (Marathi/Hindi in development).",
     tech: "Next.js • TypeScript • LLM APIs",
+    href: "/demo/chatbot",
   },
   {
     title: "Inquiry Automation Workflow",
-    status: "Working Demo",
+    status: "In Development",
     summary:
       "Connects incoming inquiries with spreadsheets, email notifications, and structured follow-up triggers.",
     tech: "n8n • Webhooks • Sheets • Resend",
   },
   {
     title: "Power BI Business Dashboard",
-    status: "Working Demo",
+    status: "In Development",
     summary:
       "Turns sales, inquiry, and operational spreadsheets into clean visual charts and KPI summaries.",
     tech: "Power BI • Excel • SQL",
   },
   {
     title: "Business Website Demo",
-    status: "Working Demo",
+    status: "In Development",
     summary:
       "Responsive business website architecture with clear service sections and inquiry conversion flows.",
     tech: "Next.js • React • Tailwind CSS",
@@ -597,9 +599,17 @@ export default function HomePage() {
                     {item.summary}
                   </p>
                 </div>
-                <p className="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-                  {item.tech}
-                </p>
+                <div className="mt-4 border-t border-slate-100 pt-3">
+                  <p className="text-xs font-medium text-slate-500">{item.tech}</p>
+                  {item.href && (
+                    <Link
+                      href={item.href}
+                      className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-violet-600"
+                    >
+                      Try the live demo <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
               </div>
             ))}
           </div>
