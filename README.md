@@ -36,7 +36,7 @@ RESEND_API_KEY=
 ADMIN_NOTIFICATION_EMAIL=
 # Optional: powers the live AI chatbot demo at /demo/chatbot (without it the demo uses rule-based answers)
 GEMINI_API_KEY=
-# Optional: override the Gemini model (default: gemini-2.5-flash)
+# Optional: override the Gemini model (default: gemini-4-hydrogen)
 GEMINI_MODEL=
 ```
 
