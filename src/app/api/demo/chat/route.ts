@@ -30,7 +30,7 @@ async function callGemini(
   lowThinking: boolean
 ): Promise<GeminiResult> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const timer = setTimeout(() => controller.abort(), 7000);
 
   try {
     const res = await fetch(
@@ -77,21 +77,29 @@ async function askGemini(
   system: string,
   messages: { role: "user" | "assistant"; content: string }[]
 ): Promise<string | null> {
-  // Try the configured model first, then stable fallbacks if it is busy or unavailable.
+  // Try the configured model first, then other stable models if it is busy (503) or unavailable.
+  // Lighter "flash-lite" models are last: they are usually less crowded.
   const models = Array.from(
-    new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.6-flash"].filter(Boolean))
+    new Set(
+      [
+        process.env.GEMINI_MODEL,
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+      ].filter(Boolean)
+    )
   ) as string[];
 
+  const startedAt = Date.now();
   for (const model of models) {
+    // Stop trying after ~18s in total so the visitor is not kept waiting.
+    if (Date.now() - startedAt > 18000) break;
+
     let result = await callGemini(apiKey, model, system, messages, true);
     // If the model rejects the thinking setting (HTTP 400), retry once without it.
     if (!result.text && result.status === 400) {
       result = await callGemini(apiKey, model, system, messages, false);
-    }
-    // Busy / temporary errors: one quick retry on the same model.
-    if (!result.text && (result.status === 503 || result.status === 500)) {
-      await new Promise((r) => setTimeout(r, 600));
-      result = await callGemini(apiKey, model, system, messages, true);
     }
     if (result.text) return result.text;
   }
