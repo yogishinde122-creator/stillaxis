@@ -26,7 +26,7 @@ export default function ProcessTimeline() {
             How We Work
           </h2>
           <p className="mt-4 max-w-md text-slate-400">
-            Six clear stages from the first conversation to long-term support, so you always know
+            Four clear stages from the first conversation to long-term support, so you always know
             what happens next.
           </p>
         </div>

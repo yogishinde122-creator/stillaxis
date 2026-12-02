@@ -1,5 +1,6 @@
 "use client";
 
+import { TiltCard } from "@/components/ui/TiltCard";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -223,7 +224,7 @@ export default function HomePage() {
               const Icon = iconMap[dept.iconName];
               const count = getServicesByDepartment(dept.slug).length;
               return (
-                <div
+                <TiltCard
                   key={dept.slug}
                   className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm transition-all hover:border-sky-300/40 hover:shadow-md"
                 >
@@ -251,7 +252,7 @@ export default function HomePage() {
                     Explore Department
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
-                </div>
+                </TiltCard>
               );
             })}
           </div>
@@ -288,7 +289,7 @@ export default function HomePage() {
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {homepageProjectConcepts.map((item) => (
-              <div
+              <TiltCard
                 key={item.title}
                 className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm"
               >
@@ -316,7 +317,7 @@ export default function HomePage() {
                     </Link>
                   )}
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </FadeIn>
@@ -344,9 +345,9 @@ export default function HomePage() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {startingFromItems.map((item) => (
-              <div
+              <TiltCard
                 key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04]/[0.03] p-6"
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6"
               >
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -365,7 +366,7 @@ export default function HomePage() {
                 >
                   Get a Quote <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </div>
+              </TiltCard>
             ))}
           </div>
 
@@ -392,7 +393,7 @@ export default function HomePage() {
             {whyChooseUs.map((item) => {
               const Icon = item.icon;
               return (
-                <div
+                <TiltCard
                   key={item.title}
                   className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm"
                 >
@@ -405,7 +406,7 @@ export default function HomePage() {
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">
                     {item.desc}
                   </p>
-                </div>
+                </TiltCard>
               );
             })}
           </div>
