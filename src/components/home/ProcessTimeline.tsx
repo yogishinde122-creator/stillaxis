@@ -4,12 +4,10 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const steps = [
-  { step: "01", title: "Discover", desc: "Understand business needs and challenges before recommending any technology." },
-  { step: "02", title: "Plan", desc: "Define the solution, project structure, timeline and a practical scope for your budget." },
-  { step: "03", title: "Build", desc: "Develop the required websites, workflows, assistants and dashboards with clean code." },
-  { step: "04", title: "Test", desc: "Validate functionality, data handling and user experience before anything goes live." },
-  { step: "05", title: "Launch", desc: "Deploy the approved solution and connect it with your existing tools." },
-  { step: "06", title: "Improve", desc: "Maintain and enhance the solution where agreed as your needs evolve." },
+  { step: "01", title: "Discover", desc: "Understand your business and its real challenges before recommending any technology." },
+  { step: "02", title: "Strategize", desc: "Plan the right digital solution, scope, timeline and budget together with you." },
+  { step: "03", title: "Build", desc: "Develop and integrate the websites, workflows, assistants or dashboards, with reviews along the way." },
+  { step: "04", title: "Launch", desc: "Test, deliver and support the implementation, and improve it as your needs evolve." },
 ];
 
 export default function ProcessTimeline() {

@@ -11,7 +11,6 @@ import {
   Sparkles,
   Compass,
   Layers,
-  ShieldCheck,
   Users,
   CheckCircle2,
   Code2,
@@ -20,6 +19,7 @@ import {
   FolderOpen,
 } from "lucide-react";
 import Hero from "@/components/hero/Hero";
+import HomeContact from "@/components/home/HomeContact";
 import CoreServices from "@/components/home/CoreServices";
 import ProcessTimeline from "@/components/home/ProcessTimeline";
 import { FadeIn } from "@/components/ui/Motion";
@@ -173,7 +173,7 @@ export default function HomePage() {
       <Hero />
 
       {/* SECTION 2: TECHNOLOGY MARQUEE */}
-      <section className="overflow-hidden border-b border-white/5 bg-[#080D1A] py-5">
+      <section id="after-hero" className="overflow-hidden border-b border-white/5 bg-[#080D1A] py-5">
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
@@ -384,7 +384,7 @@ export default function HomePage() {
               Our Advantage
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Why Choose StillAxis
+              Why StillAxis
             </h2>
           </div>
 
@@ -412,44 +412,8 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      {/* SECTION 9: FINAL CTA */}
-      <section className="bg-[#05070D] py-20">
-        <FadeIn className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0A1020] to-[#0B1430] px-8 py-16 text-center text-white shadow-xl sm:px-16">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-600/30 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-violet-600/30 blur-3xl" />
-
-            <div className="relative mx-auto max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-blue-300">
-                <ShieldCheck className="h-4 w-4" />
-                Build. Automate. Grow.
-              </div>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Ready to Simplify Operations and Grow?
-              </h2>
-              <p className="mt-4 text-base text-slate-300">
-                Tell us what you want to build or automate, and we will map out
-                a practical solution tailored to your workflow.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Link
-                  href="/start-a-project"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-sky-400/100"
-                >
-                  Get a Quote
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-slate-400"
-                >
-                  Explore Our Services
-                </Link>
-              </div>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
+      {/* SECTION 9: CONTACT (real enquiry form) */}
+      <HomeContact />
     </div>
   );
 }
