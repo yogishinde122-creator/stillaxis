@@ -35,3 +35,7 @@ body {
   background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   background-attachment: fixed;
 }
+@keyframes flowmove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
