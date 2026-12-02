@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MotionConfig, motion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, BarChart3, Bot, Code2, Workflow } from "lucide-react";
+import Magnetic from "@/components/ui/Magnetic";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -42,8 +43,8 @@ function detectEnv(): SceneEnv {
 
 const subscribeNoop = () => () => {};
 
-const HEADLINE = ["We", "Build", "Intelligent", "Digital", "Solutions", "That"];
-const ACCENT = ["Move", "Businesses", "Forward."];
+const HEADLINE = ["Build", "the", "future."];
+const ACCENT = ["Automate", "the", "ordinary."];
 
 function Word({ children, delay, accent }: { children: string; delay: number; accent?: boolean }) {
   return (
@@ -61,6 +62,13 @@ function Word({ children, delay, accent }: { children: string; delay: number; ac
     </span>
   );
 }
+
+const PANELS = [
+  { label: "Automation", sub: "Workflows that run themselves", icon: Workflow, tone: "bg-indigo-400/20 text-indigo-200", top: "16%", left: "8%" },
+  { label: "AI", sub: "Assistants for your customers", icon: Bot, tone: "bg-sky-400/20 text-sky-200", top: "30%", left: "58%" },
+  { label: "Analytics", sub: "Dashboards you can act on", icon: BarChart3, tone: "bg-emerald-400/20 text-emerald-200", top: "66%", left: "10%" },
+  { label: "Development", sub: "Websites and web apps", icon: Code2, tone: "bg-violet-400/20 text-violet-200", top: "74%", left: "54%" },
+];
 
 export default function Hero() {
   const env = useSyncExternalStore(subscribeNoop, detectEnv, () => SERVER_ENV);
@@ -137,6 +145,32 @@ export default function Hero() {
           aria-hidden="true"
         />
 
+
+        {/* Floating glass panels (desktop only, decorative) */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block" aria-hidden="true">
+          {PANELS.map((p, i) => (
+            <motion.div
+              key={p.label}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: [0, -10, 0] }}
+              transition={{
+                opacity: { duration: 0.8, delay: 1.2 + i * 0.15 },
+                y: { duration: 5 + i, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 },
+              }}
+              className="absolute flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+              style={{ top: p.top, left: p.left }}
+            >
+              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${p.tone}`}>
+                <p.icon className="h-4.5 w-4.5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-white">{p.label}</span>
+                <span className="block text-[11px] text-slate-400">{p.sub}</span>
+              </span>
+            </motion.div>
+          ))}
+        </div>
+
         {/* Content */}
         <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
           <motion.p
@@ -149,12 +183,13 @@ export default function Hero() {
             Build. Automate. Grow.
           </motion.p>
 
-          <h1 className="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
+          <h1 className="mt-7 max-w-3xl text-4xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
             {HEADLINE.map((w, i) => (
               <span key={w + i}>
                 <Word delay={0.15 + i * 0.07}>{w}</Word>{" "}
               </span>
             ))}
+            <br />
             {ACCENT.map((w, i) => (
               <span key={w}>
                 <Word delay={0.15 + (HEADLINE.length + i) * 0.07} accent>
@@ -170,8 +205,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.95 }}
             className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
           >
-            From intelligent chatbots and workflow automation to modern websites and
-            data-driven solutions, we help businesses solve real challenges with technology.
+            We design intelligent digital experiences, automation systems and technology
+            solutions that help businesses move forward.
           </motion.p>
 
           <motion.div
@@ -180,6 +215,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 1.1 }}
             className="mt-10 flex flex-col gap-4 sm:flex-row"
           >
+            <Magnetic>
             <Link
               href="/services"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:shadow-sky-400/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
@@ -187,12 +223,15 @@ export default function Hero() {
               Explore Our Services
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
+            </Magnetic>
+            <Magnetic>
             <Link
               href="/start-a-project"
               className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur transition-all hover:border-sky-300/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
             >
-              Book a Consultation
+              Start a Project
             </Link>
+            </Magnetic>
           </motion.div>
 
           <motion.div
@@ -208,10 +247,16 @@ export default function Hero() {
             <span>Pune, India</span>
           </motion.div>
 
-          <ChevronDown
-            className="absolute bottom-6 left-1/2 hidden h-6 w-6 -translate-x-1/2 animate-bounce text-slate-500 motion-reduce:animate-none sm:block"
-            aria-hidden="true"
-          />
+          <a
+            href="#after-hero"
+            aria-label="Scroll to content"
+            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-slate-500 transition-colors hover:text-sky-300 sm:flex"
+          >
+            Scroll
+            <span className="relative h-10 w-px overflow-hidden bg-white/15">
+              <span className="absolute left-0 top-0 h-4 w-px animate-[scrollcue_1.8s_ease-in-out_infinite] bg-sky-300 motion-reduce:animate-none" />
+            </span>
+          </a>
         </div>
       </section>
     </MotionConfig>

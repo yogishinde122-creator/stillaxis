@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Interactions from "@/components/layout/Interactions";
+import PageBackdrop from "@/components/scene/PageBackdrop";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
@@ -43,9 +45,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-[#05070D] text-slate-100 antialiased`}>
+        <Interactions />
+        <PageBackdrop />
         <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <main className="relative z-10 min-h-screen">{children}</main>
+        <div className="relative z-10">
+          <Footer />
+        </div>
       </body>
     </html>
   );

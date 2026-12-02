@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, BarChart3, Bot, Check, Globe, Kanban, Workflow } from "lucide-react";
+import { ArrowRight, BarChart3, Bot, Check, Globe, Kanban, Sparkles, Workflow } from "lucide-react";
 import type { ServiceStatus } from "@/types/agency";
 
 interface Accent {
@@ -30,7 +30,7 @@ interface CoreService {
   features: string[];
   learnMoreHref: string;
   accent: Accent;
-  visual: "chat" | "flow" | "browser" | "chart" | "kanban";
+  visual: "chat" | "flow" | "browser" | "chart" | "kanban" | "nodes";
   span: string;
 }
 
@@ -130,7 +130,7 @@ const coreServices: CoreService[] = [
       bar: "bg-emerald-400/70",
     },
     visual: "chart",
-    span: "lg:col-span-3",
+    span: "lg:col-span-2",
   },
   {
     id: "core-05",
@@ -154,7 +154,31 @@ const coreServices: CoreService[] = [
       bar: "bg-amber-400/70",
     },
     visual: "kanban",
-    span: "lg:col-span-3",
+    span: "lg:col-span-2",
+  },
+  {
+    id: "core-06",
+    title: "AI Consulting & Integrations",
+    description:
+      "We help you decide where AI actually fits in your business, then connect the right tools to the systems you already use, with clear scope and honest expectations.",
+    icon: Sparkles,
+    status: "AVAILABLE",
+    features: [
+      "AI Readiness Assessment",
+      "AI Quality & Accuracy Audits",
+      "Team Workshops & Training",
+      "Tool & API Integration Planning",
+    ],
+    learnMoreHref: "/services/ai-consulting",
+    accent: {
+      glow: "rgba(167,139,250,0.22)",
+      text: "text-violet-300",
+      chip: "bg-violet-400/10",
+      border: "hover:border-violet-300/40",
+      bar: "bg-violet-400/70",
+    },
+    visual: "nodes",
+    span: "lg:col-span-2",
   },
 ];
 
@@ -235,6 +259,24 @@ function Visual({ kind, bar }: { kind: CoreService["visual"]; bar: string }) {
             transition={{ duration: 0.7, delay: 0.1 * i, ease: "easeOut" }}
           />
         ))}
+      </div>
+    );
+  }
+  if (kind === "nodes") {
+    return (
+      <div className="relative h-24" aria-hidden="true">
+        <svg viewBox="0 0 200 96" className="h-full w-full">
+          <g stroke="rgba(167,139,250,0.45)" strokeWidth="1.2">
+            <line x1="100" y1="48" x2="30" y2="20" />
+            <line x1="100" y1="48" x2="170" y2="22" />
+            <line x1="100" y1="48" x2="40" y2="78" />
+            <line x1="100" y1="48" x2="165" y2="76" />
+          </g>
+          <circle cx="100" cy="48" r="9" fill="rgba(167,139,250,0.9)" />
+          {[[30, 20], [170, 22], [40, 78], [165, 76]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="rgba(196,181,253,0.55)" />
+          ))}
+        </svg>
       </div>
     );
   }
@@ -336,7 +378,7 @@ export default function CoreServices() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`${s.span} ${index === 4 ? "md:col-span-2" : ""}`}
+                className={s.span}
               >
                 <TiltCard
                   glow={s.accent.glow}

@@ -41,8 +41,8 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070D]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-3 z-50 mx-auto w-full max-w-6xl px-3">
+      <div className="flex h-16 items-center justify-between rounded-full border border-white/10 bg-[#070B16]/65 px-4 shadow-[0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6">
         {/* Brand Logo / Name */}
         <Link
           href="/"
@@ -68,17 +68,6 @@ export default function Navbar() {
             }`}
           >
             Home
-          </Link>
-
-          <Link
-            href="/about"
-            className={`text-sm font-medium transition-colors ${
-              isActive("/about")
-                ? "text-sky-300"
-                : "text-slate-300 hover:text-white"
-            }`}
-          >
-            About
           </Link>
 
           {/* Services Dropdown */}
@@ -159,17 +148,6 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/industries"
-            className={`text-sm font-medium transition-colors ${
-              isActive("/industries")
-                ? "text-sky-300"
-                : "text-slate-300 hover:text-white"
-            }`}
-          >
-            Industries
-          </Link>
-
-          <Link
             href="/projects"
             className={`text-sm font-medium transition-colors ${
               isActive("/projects")
@@ -177,18 +155,18 @@ export default function Navbar() {
                 : "text-slate-300 hover:text-white"
             }`}
           >
-            Projects
+            Work
           </Link>
 
           <Link
-            href="/insights"
+            href="/about"
             className={`text-sm font-medium transition-colors ${
-              isActive("/insights")
+              isActive("/about")
                 ? "text-sky-300"
                 : "text-slate-300 hover:text-white"
             }`}
           >
-            Insights
+            About
           </Link>
 
           <Link
@@ -236,7 +214,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/10 bg-[#05070D] lg:hidden"
+            className="mt-2 overflow-hidden rounded-3xl border border-white/10 bg-[#070B16]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="space-y-1 px-4 pb-6 pt-3">
               <Link
@@ -292,25 +270,11 @@ export default function Navbar() {
               </div>
 
               <Link
-                href="/industries"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
-              >
-                Industries
-              </Link>
-              <Link
                 href="/projects"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
-                Projects
-              </Link>
-              <Link
-                href="/insights"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
-              >
-                Insights
+                Work
               </Link>
               <Link
                 href="/contact"
