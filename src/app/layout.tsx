@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-white text-[#0A192F] antialiased`}>
+      <body className={`${inter.className} bg-[#05070D] text-slate-100 antialiased`}>
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

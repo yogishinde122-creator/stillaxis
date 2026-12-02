@@ -34,3 +34,6 @@ An energy core (glowing sphere + wireframe shell) with orbiting metallic shapes,
 
 ## Rollout
 Phase 3 (this branch): 3D hero. The rest of the home page stays as is until approved, then sections move to the dark theme phase by phase.
+
+## Inner pages theme (Phase 7a)
+Older pages written in the light palette are mapped to the dark tokens by an exact-class override block at the end of `globals.css` (scoped to `main`). New work should use dark classes directly. Contact details now come from `siteConfig.contact`.

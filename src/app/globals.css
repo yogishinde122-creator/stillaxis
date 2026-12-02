@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05070d;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -12,17 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
 }
 /* Global AI/Tech Background for All Pages */
 .ai-tech-bg {
@@ -39,3 +33,30 @@ body {
   from { transform: translateX(-100%); }
   to { transform: translateX(300%); }
 }
+
+
+/*
+ * StillAxis dark theme for inner pages.
+ * Older pages (About, Services, Projects, Contact, Admin ...) were written with a light palette.
+ * These overrides map those light utility classes to the dark design tokens in DESIGN.md,
+ * so every page matches the home page without rewriting each file. Only exact classes are
+ * mapped (e.g. .bg-white, not .bg-white/10), so the already-dark home and demo pages are untouched.
+ */
+main { color-scheme: dark; }
+main .bg-white { background-color: #0a1020; }
+main .bg-slate-50, main .bg-slate-50\/50, main .bg-slate-50\/60, main .bg-slate-50\/70 { background-color: rgba(255, 255, 255, 0.04); }
+main .bg-slate-100 { background-color: rgba(255, 255, 255, 0.08); }
+main .bg-blue-50 { background-color: rgba(56, 189, 248, 0.1); }
+main .bg-\[\#0A192F\] { background-color: #0a1020; }
+main .from-slate-50 { --tw-gradient-from: #0a1020; }
+main .via-white { --tw-gradient-via: #0a1020; }
+main .to-white { --tw-gradient-to: #05070d; }
+main .text-\[\#0A192F\], main .text-slate-900 { color: #f8fafc; }
+main .text-slate-700 { color: #cbd5e1; }
+main .text-slate-600, main .text-slate-500 { color: #94a3b8; }
+main .text-blue-600, main .text-blue-700 { color: #38bdf8; }
+main .border-slate-100, main .border-slate-200, main .border-slate-200\/90 { border-color: rgba(255, 255, 255, 0.1); }
+main .border-slate-300, main .border-slate-400 { border-color: rgba(255, 255, 255, 0.18); }
+main .border-blue-200, main .border-blue-200\/80, main .border-blue-300 { border-color: rgba(56, 189, 248, 0.35); }
+main .border-blue-600 { border-color: #38bdf8; }
+main input::placeholder, main textarea::placeholder { color: #64748b; }
