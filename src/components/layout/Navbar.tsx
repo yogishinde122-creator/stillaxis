@@ -8,7 +8,6 @@ import {
   ChevronDown,
   Menu,
   X,
-  ArrowUpRight,
   Globe,
   Workflow,
   Bot,
@@ -181,17 +180,6 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:block">
-          <Link
-            href="/start-a-project"
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700"
-          >
-            Get a Quote
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-
         {/* Mobile Menu Button */}
         <button
           type="button"
@@ -283,17 +271,6 @@ export default function Navbar() {
               >
                 Contact
               </Link>
-
-              <div className="pt-3">
-                <Link
-                  href="/start-a-project"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
-                >
-                  Get a Quote
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}
