@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
-import EnquiryForm from "@/components/forms/EnquiryForm";
 import Magnetic from "@/components/ui/Magnetic";
 import { siteConfig } from "@/config/site";
 
@@ -12,8 +11,8 @@ export default function HomeContact() {
       <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sky-500/15 blur-[110px]" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-indigo-500/15 blur-[110px]" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
-        <div className="lg:col-span-2">
+      <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <div>
           <span className="text-xs font-semibold uppercase tracking-widest text-sky-300">
             Build. Automate. Grow.
           </span>
@@ -25,7 +24,15 @@ export default function HomeContact() {
             scope and an honest quote.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+          <div className="mt-8 flex flex-col gap-3 items-center justify-center sm:flex-row">
+            <Magnetic>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:brightness-110"
+              >
+                Start a Project
+              </Link>
+            </Magnetic>
             <Magnetic>
               <a
                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi StillAxis, I would like to discuss a project.")}`}
@@ -46,17 +53,10 @@ export default function HomeContact() {
             </Magnetic>
           </div>
           <p className="mt-5 text-sm text-slate-400">
-            {siteConfig.contact.hours}. Prefer a full page?{" "}
-            <Link href="/contact" className="text-sky-300 hover:underline">
-              Open the contact page
-            </Link>
-            .
+            {siteConfig.contact.hours}.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:col-span-3">
-          <EnquiryForm />
-        </div>
       </div>
     </section>
   );
