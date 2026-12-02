@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 const inter = Inter({ subsets: ["latin"] });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://stillaxis.in";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://stillaxis.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-white text-[#0A192F] antialiased`}>
+      <body className={`${inter.className} bg-[#05070D] text-slate-100 antialiased`}>
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

@@ -3,24 +3,25 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, Clock } from "lucide-react";
 import EnquiryForm from "@/components/forms/EnquiryForm";
+import { siteConfig } from "@/config/site";
 
 const contactDetails = [
   {
     icon: Mail,
     title: "Email Us",
-    value: "hello@agencyname.com",
+    value: siteConfig.contact.email,
     sub: "We reply within 24 hours",
   },
   {
     icon: MapPin,
     title: "Location",
-    value: "Pune, Maharashtra, India",
+    value: siteConfig.contact.location,
     sub: "Serving clients worldwide",
   },
   {
     icon: Clock,
     title: "Working Hours",
-    value: "Mon - Sat, 10 AM - 7 PM",
+    value: siteConfig.contact.hours,
     sub: "IST (UTC+5:30)",
   },
 ];

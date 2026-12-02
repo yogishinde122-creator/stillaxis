@@ -15,34 +15,34 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 text-slate-600">
+    <footer className="border-t border-white/10 bg-[#05070D] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#0A192F]"
+              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-white"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-bold text-white">
                 AI
               </span>
               <span>
                 {siteConfig.name}
-                <span className="text-blue-600">.</span>
+                <span className="text-sky-300">.</span>
               </span>
             </Link>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
               {siteConfig.tagline}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600">
+            <p className="text-sm leading-relaxed text-slate-300">
               {siteConfig.description}
             </p>
           </div>
 
           {/* 7 Departments Column */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A192F]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Departments
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -50,7 +50,7 @@ export default function Footer() {
                 <li key={dept.slug}>
                   <Link
                     href={`/services/${dept.slug}`}
-                    className="text-sm text-slate-600 transition-colors hover:text-blue-600"
+                    className="text-sm text-slate-300 transition-colors hover:text-sky-300"
                   >
                     {dept.name}
                   </Link>
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Important Pages Column */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A192F]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Company
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -69,7 +69,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-600 transition-colors hover:text-blue-600"
+                    className="text-sm text-slate-300 transition-colors hover:text-sky-300"
                   >
                     {link.name}
                   </Link>
@@ -80,34 +80,34 @@ export default function Footer() {
 
           {/* Contact & CTA Column */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A192F]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Get in Touch
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="transition-colors hover:text-blue-600"
+                  className="transition-colors hover:text-sky-300"
                 >
                   {siteConfig.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <a
                   href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`}
-                  className="transition-colors hover:text-blue-600"
+                  className="transition-colors hover:text-sky-300"
                 >
                   {siteConfig.contact.phone}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>{siteConfig.contact.location}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>{siteConfig.contact.hours}</span>
               </li>
             </ul>
@@ -123,18 +123,18 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 {siteConfig.name}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-blue-600"
+              className="transition-colors hover:text-sky-300"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="transition-colors hover:text-blue-600"
+              className="transition-colors hover:text-sky-300"
             >
               Terms &amp; Conditions
             </Link>

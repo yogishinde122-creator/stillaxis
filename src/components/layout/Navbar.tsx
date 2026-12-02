@@ -41,19 +41,19 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070D]/80 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo / Name */}
         <Link
           href="/"
-          className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#0A192F]"
+          className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-white"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-bold text-white shadow-sm">
             AI
           </span>
           <span>
             {siteConfig.name}
-            <span className="text-blue-600">.</span>
+            <span className="text-sky-300">.</span>
           </span>
         </Link>
 
@@ -63,8 +63,8 @@ export default function Navbar() {
             href="/"
             className={`text-sm font-medium transition-colors ${
               isActive("/")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Home
@@ -74,8 +74,8 @@ export default function Navbar() {
             href="/about"
             className={`text-sm font-medium transition-colors ${
               isActive("/about")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             About
@@ -92,14 +92,14 @@ export default function Navbar() {
               onFocus={() => setIsServicesOpen(true)}
               className={`inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
                 isActive("/services")
-                  ? "text-blue-600"
-                  : "text-slate-600 hover:text-[#0A192F]"
+                  ? "text-sky-300"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               Services
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
-                  isServicesOpen ? "rotate-180 text-blue-600" : ""
+                  isServicesOpen ? "rotate-180 text-sky-300" : ""
                 }`}
               />
             </Link>
@@ -113,15 +113,15 @@ export default function Navbar() {
                   transition={{ duration: 0.18 }}
                   className="absolute left-1/2 top-full w-[620px] -translate-x-1/2 pt-2"
                 >
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
-                    <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <div className="rounded-2xl border border-white/10 bg-[#0A1020] p-4 shadow-2xl shadow-black/40">
+                    <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
                       <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                         7 Core AI Departments
                       </span>
                       <Link
                         href="/services"
                         onClick={() => setIsServicesOpen(false)}
-                        className="text-xs font-semibold text-blue-600 hover:text-violet-600"
+                        className="text-xs font-semibold text-sky-300 hover:text-indigo-300"
                       >
                         View All 52 Services →
                       </Link>
@@ -135,16 +135,16 @@ export default function Navbar() {
                             key={dept.slug}
                             href={`/services/${dept.slug}`}
                             onClick={() => setIsServicesOpen(false)}
-                            className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
+                            className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-white/5"
                           >
-                            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div>
-                              <div className="text-sm font-semibold text-[#0A192F] group-hover:text-blue-600">
+                              <div className="text-sm font-semibold text-white group-hover:text-sky-300">
                                 {dept.name}
                               </div>
-                              <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                              <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
                                 {dept.shortDescription}
                               </p>
                             </div>
@@ -162,8 +162,8 @@ export default function Navbar() {
             href="/industries"
             className={`text-sm font-medium transition-colors ${
               isActive("/industries")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Industries
@@ -173,8 +173,8 @@ export default function Navbar() {
             href="/projects"
             className={`text-sm font-medium transition-colors ${
               isActive("/projects")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Projects
@@ -184,8 +184,8 @@ export default function Navbar() {
             href="/insights"
             className={`text-sm font-medium transition-colors ${
               isActive("/insights")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Insights
@@ -195,8 +195,8 @@ export default function Navbar() {
             href="/contact"
             className={`text-sm font-medium transition-colors ${
               isActive("/contact")
-                ? "text-blue-600"
-                : "text-slate-600 hover:text-[#0A192F]"
+                ? "text-sky-300"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Contact
@@ -219,7 +219,7 @@ export default function Navbar() {
           type="button"
           aria-label="Toggle Menu"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-200 hover:bg-white/10 lg:hidden"
         >
           {isMobileMenuOpen ? (
             <X className="h-6 w-6" />
@@ -236,20 +236,20 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#05070D] lg:hidden"
           >
             <div className="space-y-1 px-4 pb-6 pt-3">
               <Link
                 href="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 Home
               </Link>
               <Link
                 href="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 About
               </Link>
@@ -259,12 +259,12 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsMobileServicesOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
                 >
                   Services
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${
-                      isMobileServicesOpen ? "rotate-180 text-blue-600" : ""
+                      isMobileServicesOpen ? "rotate-180 text-sky-300" : ""
                     }`}
                   />
                 </button>
@@ -273,7 +273,7 @@ export default function Navbar() {
                     <Link
                       href="/services"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-50"
+                      className="block rounded-lg px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-white/5"
                     >
                       All 52 Services →
                     </Link>
@@ -282,7 +282,7 @@ export default function Navbar() {
                         key={dept.slug}
                         href={`/services/${dept.slug}`}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                        className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-white/5"
                       >
                         {dept.name}
                       </Link>
@@ -294,28 +294,28 @@ export default function Navbar() {
               <Link
                 href="/industries"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 Industries
               </Link>
               <Link
                 href="/projects"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 Projects
               </Link>
               <Link
                 href="/insights"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 Insights
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
               >
                 Contact
               </Link>
