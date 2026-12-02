@@ -21,6 +21,7 @@ import {
   Check,
   FolderOpen,
 } from "lucide-react";
+import Hero from "@/components/hero/Hero";
 import { departments, getServicesByDepartment } from "@/config/services";
 import type { DepartmentIconName, ServiceStatus } from "@/types/agency";
 
@@ -296,67 +297,8 @@ export default function HomePage() {
         className="fixed left-0 right-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-blue-600 via-violet-600 to-blue-500"
       />
 
-      {/* SECTION 1: HERO */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white py-24 sm:py-32">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 top-12 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-blue-700 shadow-sm"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-violet-600" />
-            Build. Automate. Grow.
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-[#0A192F] sm:text-5xl lg:text-6xl"
-          >
-            We Build Intelligent Digital Solutions That{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
-              Move Businesses Forward.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.2 }}
-            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600"
-          >
-            From intelligent chatbots and business automation to modern websites
-            and data-driven solutions, StillAxis develops practical systems that
-            simplify operations and support business growth.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.3 }}
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          >
-            <Link
-              href="/start-a-project"
-              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-blue-700"
-            >
-              Get a Quote
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-semibold text-[#0A192F] transition-all hover:border-blue-300 hover:bg-slate-50"
-            >
-              Explore Our Services
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+      {/* SECTION 1: HERO (3D) */}
+      <Hero />
 
       {/* SECTION 2: TECHNOLOGY MARQUEE */}
       <section className="overflow-hidden border-b border-slate-100 bg-slate-50/70 py-5">

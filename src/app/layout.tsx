@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 const inter = Inter({ subsets: ["latin"] });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://stillaxis.in";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://stillaxis.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

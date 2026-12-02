@@ -18,8 +18,7 @@ export const siteConfig = {
     { name: "Contact", href: "/contact" },
   ],
   social: {
-    linkedin: "#",
-    github: "#",
-    twitter: "#",
+    linkedin: "https://www.linkedin.com/in/yogesh-shinde-871954308",
+    github: "https://github.com/yogishinde122-creator",
   },
 };
