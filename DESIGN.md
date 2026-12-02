@@ -37,3 +37,6 @@ Phase 3 (this branch): 3D hero. The rest of the home page stays as is until appr
 
 ## Inner pages theme (Phase 7a)
 Older pages written in the light palette are mapped to the dark tokens by an exact-class override block at the end of `globals.css` (scoped to `main`). New work should use dark classes directly. Contact details now come from `siteConfig.contact`.
+
+## 3D backdrop on every page
+`PageBackdrop` (mounted in `layout.tsx`) renders one lazy-loaded Three.js canvas behind inner pages. The shape changes per section (about: orbit knot, services: network, projects: screens, contact: rings, others: lattice). Skipped on `/`, `/demo/*`, `/admin/*`. Off for reduced motion / no WebGL; fewer particles and dimmer on phones; paused while the tab is hidden.

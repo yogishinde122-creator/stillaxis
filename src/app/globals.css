@@ -43,11 +43,13 @@ body {
  * mapped (e.g. .bg-white, not .bg-white/10), so the already-dark home and demo pages are untouched.
  */
 main { color-scheme: dark; }
-main .bg-white { background-color: #0a1020; }
+main .bg-white { background-color: rgba(10, 16, 32, 0.62); backdrop-filter: blur(6px); }
+/* Page wrappers and full-width sections stay transparent so the 3D backdrop is visible behind them. */
+main > .bg-white, main section.bg-white, main section.bg-slate-50 { background-color: transparent; backdrop-filter: none; }
 main .bg-slate-50, main .bg-slate-50\/50, main .bg-slate-50\/60, main .bg-slate-50\/70 { background-color: rgba(255, 255, 255, 0.04); }
 main .bg-slate-100 { background-color: rgba(255, 255, 255, 0.08); }
 main .bg-blue-50 { background-color: rgba(56, 189, 248, 0.1); }
-main .bg-\[\#0A192F\] { background-color: #0a1020; }
+main .bg-\[\#0A192F\] { background-color: rgba(10, 16, 32, 0.8); }
 main .from-slate-50 { --tw-gradient-from: #0a1020; }
 main .via-white { --tw-gradient-via: #0a1020; }
 main .to-white { --tw-gradient-to: #05070d; }
