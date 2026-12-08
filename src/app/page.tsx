@@ -22,6 +22,7 @@ import {
 import Hero from "@/components/hero/Hero";
 import HomeContact from "@/components/home/HomeContact";
 import CoreServices from "@/components/home/CoreServices";
+import DemoShowcase from "@/components/home/DemoShowcase";
 import ProcessTimeline from "@/components/home/ProcessTimeline";
 import { FadeIn } from "@/components/ui/Motion";
 import { departments, getServicesByDepartment } from "@/config/services";
@@ -187,6 +188,9 @@ export default function HomePage() {
           ))}
         </motion.div>
       </section>
+
+      {/* SEE IT WORKING: interactive demo bento */}
+      <DemoShowcase />
 
       {/* SECTION 3: OUR CORE SERVICES (5 FINALIZED SERVICES) */}
       <CoreServices />
