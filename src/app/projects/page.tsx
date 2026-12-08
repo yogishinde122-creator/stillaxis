@@ -64,6 +64,39 @@ const projectConcepts: ProjectConcept[] = [
     demoHref: "/demo/crm",
   },
   {
+    id: "proj-store",
+    title: "Online Perfume Store (E-commerce)",
+    status: "Working Demo",
+    problem:
+      "Small product businesses sell through Instagram DMs and WhatsApp, so orders, stock and payments are tracked by hand.",
+    solution:
+      "A full-stack online store with product catalogue, cart, order placement and an admin panel for products, stock and order status.",
+    features: [
+      "Cart & checkout (COD or UPI via WhatsApp)",
+      "Server-side price & stock validation",
+      "Admin panel for products & orders",
+      "Mobile-first design, all-India delivery",
+    ],
+    tech: ["Next.js", "TypeScript", "Supabase", "Netlify"],
+    demoHref: "https://smlegacystore.netlify.app",
+  },
+  {
+    id: "proj-3d",
+    title: "3D Product Experience",
+    status: "In Development",
+    problem:
+      "Flat product photos make small brands look the same as everyone else online.",
+    solution:
+      "An interactive 3D showcase concept where visitors rotate and explore a product with smooth motion.",
+    features: [
+      "Rotatable 3D product model",
+      "Smooth scroll & motion effects",
+      "Mobile-friendly rendering",
+      "Embeddable in any store page",
+    ],
+    tech: ["Three.js", "React", "Next.js"],
+  },
+  {
     id: "proj-02",
     title: "Inquiry Automation Workflow",
     status: "In Development",
@@ -276,6 +309,9 @@ export default function ProjectsPage() {
                 {item.demoHref && (
                   <Link
                     href={item.demoHref}
+                    {...(item.demoHref.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
                   >
                     Try the live demo <ArrowRight className="h-3.5 w-3.5" />

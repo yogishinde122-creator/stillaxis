@@ -69,6 +69,21 @@ const homepageProjectConcepts: Array<{
     href: "/demo/crm",
   },
   {
+    title: "Online Perfume Store (E-commerce)",
+    status: "Working Demo",
+    summary:
+      "Full-stack store with cart, COD/UPI-on-WhatsApp orders, stock tracking and an admin panel to manage products and orders.",
+    tech: "Next.js • TypeScript • Supabase",
+    href: "https://smlegacystore.netlify.app",
+  },
+  {
+    title: "3D Product Experience",
+    status: "In Development",
+    summary:
+      "Interactive 3D product showcase concept (rotating bottle, smooth motion) to make small-brand products stand out.",
+    tech: "Three.js • React • Next.js",
+  },
+  {
     title: "Inquiry Automation Workflow",
     status: "In Development",
     summary:
@@ -311,6 +326,9 @@ export default function HomePage() {
                   {item.href && (
                     <Link
                       href={item.href}
+                      {...(item.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-sky-300 hover:text-indigo-300"
                     >
                       Try the live demo <ArrowRight className="h-3.5 w-3.5" />
