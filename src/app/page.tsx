@@ -69,47 +69,28 @@ const homepageProjectConcepts: Array<{
     href: "/demo/crm",
   },
   {
-    title: "Online Perfume Store (E-commerce)",
-    status: "Working Demo",
-    summary:
-      "Full-stack store with cart, COD/UPI-on-WhatsApp orders, stock tracking and an admin panel to manage products and orders.",
-    tech: "Next.js • TypeScript • Supabase",
-    href: "https://smlegacystore.netlify.app",
-  },
-  {
-    title: "3D Product Experience",
-    status: "In Development",
-    summary:
-      "Interactive 3D product showcase concept (rotating bottle, smooth motion) to make small-brand products stand out.",
-    tech: "Three.js • React • Next.js",
-  },
-  {
     title: "Inquiry Automation Workflow",
-    status: "In Development",
+    status: "Working Demo",
     summary:
       "Connects incoming inquiries with spreadsheets, email notifications, and structured follow-up triggers.",
     tech: "n8n • Webhooks • Sheets • Resend",
+    href: "/demo/automation",
   },
   {
-    title: "Power BI Business Dashboard",
-    status: "In Development",
+    title: "Business Dashboard",
+    status: "Working Demo",
     summary:
-      "Turns sales, inquiry, and operational spreadsheets into clean visual charts and KPI summaries.",
-    tech: "Power BI • Excel • SQL",
+      "Turns sales and inquiry data into KPI cards and charts with filters (web demo; Power BI delivery available).",
+    tech: "Power BI • Excel • SQL • Next.js",
+    href: "/demo/dashboard",
   },
   {
     title: "Business Website Demo",
-    status: "In Development",
+    status: "Working Demo",
     summary:
-      "Responsive business website architecture with clear service sections and inquiry conversion flows.",
+      "Responsive business website with service sections and a validated inquiry form. Preview on desktop and mobile.",
     tech: "Next.js • React • Tailwind CSS",
-  },
-  {
-    title: "CRM Demo",
-    status: "In Development",
-    summary:
-      "Lead tracking, follow-up stages, and pipeline overview concept currently in active development.",
-    tech: "Next.js • PostgreSQL • Supabase",
+    href: "/demo/website",
   },
 ];
 

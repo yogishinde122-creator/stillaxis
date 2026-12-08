@@ -64,42 +64,9 @@ const projectConcepts: ProjectConcept[] = [
     demoHref: "/demo/crm",
   },
   {
-    id: "proj-store",
-    title: "Online Perfume Store (E-commerce)",
-    status: "Working Demo",
-    problem:
-      "Small product businesses sell through Instagram DMs and WhatsApp, so orders, stock and payments are tracked by hand.",
-    solution:
-      "A full-stack online store with product catalogue, cart, order placement and an admin panel for products, stock and order status.",
-    features: [
-      "Cart & checkout (COD or UPI via WhatsApp)",
-      "Server-side price & stock validation",
-      "Admin panel for products & orders",
-      "Mobile-first design, all-India delivery",
-    ],
-    tech: ["Next.js", "TypeScript", "Supabase", "Netlify"],
-    demoHref: "https://smlegacystore.netlify.app",
-  },
-  {
-    id: "proj-3d",
-    title: "3D Product Experience",
-    status: "In Development",
-    problem:
-      "Flat product photos make small brands look the same as everyone else online.",
-    solution:
-      "An interactive 3D showcase concept where visitors rotate and explore a product with smooth motion.",
-    features: [
-      "Rotatable 3D product model",
-      "Smooth scroll & motion effects",
-      "Mobile-friendly rendering",
-      "Embeddable in any store page",
-    ],
-    tech: ["Three.js", "React", "Next.js"],
-  },
-  {
     id: "proj-02",
     title: "Inquiry Automation Workflow",
-    status: "In Development",
+    status: "Working Demo",
     problem:
       "Manual copying of form submissions into spreadsheets and delayed follow-up emails slow down response times.",
     solution:
@@ -111,11 +78,12 @@ const projectConcepts: ProjectConcept[] = [
       "Webhook & API integration",
     ],
     tech: ["n8n", "Webhooks", "Google Sheets", "Resend"],
+    demoHref: "/demo/automation",
   },
   {
     id: "proj-03",
-    title: "Power BI Business Dashboard",
-    status: "In Development",
+    title: "Business Dashboard",
+    status: "Working Demo",
     problem:
       "Scattered sales and inquiry spreadsheets make it hard to spot trends, conversion drop-offs, or monthly performance at a glance.",
     solution:
@@ -127,11 +95,12 @@ const projectConcepts: ProjectConcept[] = [
       "Spreadsheet & SQL data connection",
     ],
     tech: ["Power BI", "Excel", "SQL", "DAX"],
+    demoHref: "/demo/dashboard",
   },
   {
     id: "proj-04",
     title: "Business Website Demo",
-    status: "In Development",
+    status: "Working Demo",
     problem:
       "Outdated or slow websites fail to communicate value clearly or convert visitors into actionable leads.",
     solution:
@@ -143,22 +112,7 @@ const projectConcepts: ProjectConcept[] = [
       "SEO-friendly metadata structure",
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    id: "proj-05",
-    title: "CRM Demo",
-    status: "In Development",
-    problem:
-      "Tracking leads, follow-up dates, and inquiry stages across chat threads and sheets easily becomes fragmented.",
-    solution:
-      "A focused lead and inquiry tracking workspace concept covering pipeline stages, follow-up notes, and status visibility.",
-    features: [
-      "Lead status & stage tracking",
-      "Follow-up scheduling & notes",
-      "Inquiry pipeline overview",
-      "Structured dashboard views",
-    ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
+    demoHref: "/demo/website",
   },
 ];
 
