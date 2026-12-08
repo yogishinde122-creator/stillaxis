@@ -72,7 +72,7 @@ const homepageProjectConcepts: Array<{
     title: "Inquiry Automation Workflow",
     status: "Working Demo",
     summary:
-      "Connects incoming inquiries with spreadsheets, email notifications, and structured follow-up triggers.",
+      "Watch a workflow run live: webhook, AI lead scoring, Sheets, email, WhatsApp and follow-up.",
     tech: "n8n • Webhooks • Sheets • Resend",
     href: "/demo/automation",
   },
@@ -80,16 +80,16 @@ const homepageProjectConcepts: Array<{
     title: "Business Dashboard",
     status: "Working Demo",
     summary:
-      "Turns sales and inquiry data into KPI cards and charts with filters (web demo; Power BI delivery available).",
-    tech: "Power BI • Excel • SQL • Next.js",
+      "Interactive analytics: animated KPIs, charts, AI-style insights and a live lead feed (Power BI delivery also available).",
+    tech: "Recharts • Motion • Power BI • SQL",
     href: "/demo/dashboard",
   },
   {
     title: "Business Website Demo",
     status: "Working Demo",
     summary:
-      "Responsive business website with service sections and a validated inquiry form. Preview on desktop and mobile.",
-    tech: "Next.js • React • Tailwind CSS",
+      "Premium animated business sites. Switch industry templates and preview on desktop & mobile.",
+    tech: "Next.js • Motion • Tailwind CSS",
     href: "/demo/website",
   },
 ];
