@@ -33,24 +33,23 @@ const statusStyles: Record<ServiceStatus, string> = {
 export default function ServicesCataloguePage() {
   return (
     <div className="relative overflow-hidden bg-white text-[#0A192F]">
-      {/* HERO SECTION (Matching HomePage Hero) */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 via-white to-white py-20 sm:py-28">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 top-12 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
-
+      {/* HERO */}
+      <section className="relative overflow-hidden py-20 sm:py-28">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-500/25 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-24 top-12 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-[120px]" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-blue-700 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-violet-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-indigo-200">
+              <Sparkles className="h-3.5 w-3.5" />
               Custom Development &amp; Practical Solutions
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#0A192F] sm:text-5xl">
+            <h1 className="mt-6 bg-gradient-to-b from-white to-slate-400 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-7xl">
               Complete Service{" "}
-              <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text">
                 Catalogue
               </span>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 text-lg leading-relaxed text-slate-300">
               We develop and customize 52 web, software, automation, assistant,
               and data solutions across 7 core departments, with transparent
               availability status.
