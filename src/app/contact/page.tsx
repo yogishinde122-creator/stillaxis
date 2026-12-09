@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Mail, MapPin, Clock } from "lucide-react";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { siteConfig } from "@/config/site";
+import { SpotlightCard } from "@/components/demo/fx";
 
 const contactDetails = [
   {
@@ -28,7 +29,7 @@ const contactDetails = [
 
 export default function ContactPage() {
   return (
-    <div className="bg-slate-50/50 py-16 sm:py-24">
+    <div className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -37,14 +38,14 @@ export default function ContactPage() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
+          <span className="inline-flex rounded-full border border-indigo-400/30 bg-indigo-400/10 px-3.5 py-1 text-xs font-semibold text-indigo-200">
             Get in Touch
           </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-4 bg-gradient-to-b from-white to-slate-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
             Let&apos;s Build Something{" "}
-            <span className="text-blue-600">Great Together</span>
+            <span className="bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Great Together</span>
           </h1>
-          <p className="mt-4 text-base text-slate-600">
+          <p className="mt-4 text-base text-slate-300">
             Share your project idea below. No sensitive documents required—just
             basic details to get the conversation started.
           </p>
@@ -62,23 +63,17 @@ export default function ContactPage() {
             {contactDetails.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <SpotlightCard key={item.title} className="p-6"><div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sky-300">
                     <Icon className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-blue-600">
-                      {item.value}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-500">{item.sub}</p>
+                    <h3 className="text-sm font-semibold text-white">{item.title}</h3>
+                    <p className="mt-1 text-sm font-medium text-sky-300">{item.value}</p>
+                    <p className="mt-0.5 text-xs text-slate-400">{item.sub}</p>
                   </div>
-                </div>
+                  </div>
+                </SpotlightCard>
               );
             })}
           </motion.div>

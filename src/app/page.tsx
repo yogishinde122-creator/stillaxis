@@ -22,6 +22,7 @@ import {
 import Hero from "@/components/hero/Hero";
 import HomeContact from "@/components/home/HomeContact";
 import CoreServices from "@/components/home/CoreServices";
+import DemoShowcase from "@/components/home/DemoShowcase";
 import ProcessTimeline from "@/components/home/ProcessTimeline";
 import { FadeIn } from "@/components/ui/Motion";
 import { departments, getServicesByDepartment } from "@/config/services";
@@ -70,31 +71,27 @@ const homepageProjectConcepts: Array<{
   },
   {
     title: "Inquiry Automation Workflow",
-    status: "In Development",
+    status: "Working Demo",
     summary:
-      "Connects incoming inquiries with spreadsheets, email notifications, and structured follow-up triggers.",
+      "Watch a workflow run live: webhook, AI lead scoring, Sheets, email, WhatsApp and follow-up.",
     tech: "n8n • Webhooks • Sheets • Resend",
+    href: "/demo/automation",
   },
   {
-    title: "Power BI Business Dashboard",
-    status: "In Development",
+    title: "Business Dashboard",
+    status: "Working Demo",
     summary:
-      "Turns sales, inquiry, and operational spreadsheets into clean visual charts and KPI summaries.",
-    tech: "Power BI • Excel • SQL",
+      "Interactive analytics: animated KPIs, charts, AI-style insights and a live lead feed (Power BI delivery also available).",
+    tech: "Recharts • Motion • Power BI • SQL",
+    href: "/demo/dashboard",
   },
   {
     title: "Business Website Demo",
-    status: "In Development",
+    status: "Working Demo",
     summary:
-      "Responsive business website architecture with clear service sections and inquiry conversion flows.",
-    tech: "Next.js • React • Tailwind CSS",
-  },
-  {
-    title: "CRM Demo",
-    status: "In Development",
-    summary:
-      "Lead tracking, follow-up stages, and pipeline overview concept currently in active development.",
-    tech: "Next.js • PostgreSQL • Supabase",
+      "Premium animated business sites. Switch industry templates and preview on desktop & mobile.",
+    tech: "Next.js • Motion • Tailwind CSS",
+    href: "/demo/website",
   },
 ];
 
@@ -191,6 +188,9 @@ export default function HomePage() {
           ))}
         </motion.div>
       </section>
+
+      {/* SEE IT WORKING: interactive demo bento */}
+      <DemoShowcase />
 
       {/* SECTION 3: OUR CORE SERVICES (5 FINALIZED SERVICES) */}
       <CoreServices />
@@ -311,6 +311,9 @@ export default function HomePage() {
                   {item.href && (
                     <Link
                       href={item.href}
+                      {...(item.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-sky-300 hover:text-indigo-300"
                     >
                       Try the live demo <ArrowRight className="h-3.5 w-3.5" />

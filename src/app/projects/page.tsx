@@ -66,7 +66,7 @@ const projectConcepts: ProjectConcept[] = [
   {
     id: "proj-02",
     title: "Inquiry Automation Workflow",
-    status: "In Development",
+    status: "Working Demo",
     problem:
       "Manual copying of form submissions into spreadsheets and delayed follow-up emails slow down response times.",
     solution:
@@ -78,11 +78,12 @@ const projectConcepts: ProjectConcept[] = [
       "Webhook & API integration",
     ],
     tech: ["n8n", "Webhooks", "Google Sheets", "Resend"],
+    demoHref: "/demo/automation",
   },
   {
     id: "proj-03",
-    title: "Power BI Business Dashboard",
-    status: "In Development",
+    title: "Business Dashboard",
+    status: "Working Demo",
     problem:
       "Scattered sales and inquiry spreadsheets make it hard to spot trends, conversion drop-offs, or monthly performance at a glance.",
     solution:
@@ -94,11 +95,12 @@ const projectConcepts: ProjectConcept[] = [
       "Spreadsheet & SQL data connection",
     ],
     tech: ["Power BI", "Excel", "SQL", "DAX"],
+    demoHref: "/demo/dashboard",
   },
   {
     id: "proj-04",
     title: "Business Website Demo",
-    status: "In Development",
+    status: "Working Demo",
     problem:
       "Outdated or slow websites fail to communicate value clearly or convert visitors into actionable leads.",
     solution:
@@ -110,22 +112,7 @@ const projectConcepts: ProjectConcept[] = [
       "SEO-friendly metadata structure",
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    id: "proj-05",
-    title: "CRM Demo",
-    status: "In Development",
-    problem:
-      "Tracking leads, follow-up dates, and inquiry stages across chat threads and sheets easily becomes fragmented.",
-    solution:
-      "A focused lead and inquiry tracking workspace concept covering pipeline stages, follow-up notes, and status visibility.",
-    features: [
-      "Lead status & stage tracking",
-      "Follow-up scheduling & notes",
-      "Inquiry pipeline overview",
-      "Structured dashboard views",
-    ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
+    demoHref: "/demo/website",
   },
 ];
 
@@ -276,6 +263,9 @@ export default function ProjectsPage() {
                 {item.demoHref && (
                   <Link
                     href={item.demoHref}
+                    {...(item.demoHref.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
                   >
                     Try the live demo <ArrowRight className="h-3.5 w-3.5" />

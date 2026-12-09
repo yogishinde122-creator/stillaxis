@@ -71,7 +71,7 @@ const domains = [
 
 export default function IndustriesPage() {
   return (
-    <div className="bg-white text-[#0A192F]">
+    <div>
       <PageHero
         badge="Build. Automate. Grow."
         title="Solutions Across Operational Workflows"
@@ -85,13 +85,13 @@ export default function IndustriesPage() {
             return (
               <StaggerCard
                 key={item.name}
-                className="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition-colors hover:border-blue-200 hover:shadow-lg"
+                className="group rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-indigo-400/40 hover:bg-white/[0.07]"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sky-300 transition-colors group-hover:bg-indigo-500 group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 text-lg font-bold">{item.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <h2 className="mt-4 text-lg font-bold text-white">{item.name}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
                   {item.desc}
                 </p>
               </StaggerCard>
@@ -105,13 +105,13 @@ export default function IndustriesPage() {
         >
           <Link
             href="/start-a-project"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-slate-900 transition hover:scale-[1.03]"
           >
             Get a Quote <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-semibold text-[#0A192F] transition-all hover:border-blue-300 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white/40"
           >
             Explore Our Services
           </Link>

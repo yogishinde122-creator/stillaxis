@@ -4,6 +4,7 @@ import "./globals.css";
 import Interactions from "@/components/layout/Interactions";
 import PageBackdrop from "@/components/scene/PageBackdrop";
 import Navbar from "@/components/layout/Navbar";
+import CommandPalette from "@/components/ui/CommandPalette";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
 
@@ -48,6 +49,7 @@ export default function RootLayout({
         <Interactions />
         <PageBackdrop />
         <Navbar />
+        <CommandPalette />
         <main className="relative z-10 min-h-screen">{children}</main>
         <div className="relative z-10">
           <Footer />
