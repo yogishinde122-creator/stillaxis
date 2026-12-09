@@ -4,9 +4,9 @@ import { ArrowRight, Layers, Sparkles, Check } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Projects & Pricing | ${siteConfig.name}`,
+  title: `Projects & Demos | ${siteConfig.name}`,
   description:
-    "Explore StillAxis project concepts, honest build statuses, and transparent starting-from pricing.",
+    "Explore StillAxis project concepts, live demos and honest build statuses.",
 };
 
 type DemoStatus = "Working Demo" | "In Development" | "Planned";
@@ -113,64 +113,6 @@ const projectConcepts: ProjectConcept[] = [
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     demoHref: "/demo/website",
-  },
-];
-
-const startingPrices = [
-  {
-    name: "AI Chatbot",
-    price: "₹2,999",
-    summary: "Starting from for a foundational website assistant & FAQ flow.",
-  },
-  {
-    name: "Business Automation",
-    price: "₹2,499",
-    summary: "Starting from for core form, sheet, email, or booking workflows.",
-  },
-  {
-    name: "Business Website",
-    price: "₹4,999",
-    summary: "Starting from for a clean, responsive business site or landing page.",
-  },
-  {
-    name: "Power BI Dashboard",
-    price: "₹2,499",
-    summary: "Starting from for structured reporting & visual KPI views.",
-  },
-  {
-    name: "CRM (In Development)",
-    price: "₹3,999",
-    summary: "Starting from for lead tracking & follow-up pipeline setup.",
-  },
-];
-
-const packages = [
-  {
-    tier: "Starter",
-    desc: "Ideal for a single focused workflow, starter website, basic assistant, or clean report.",
-    points: [
-      "Single core capability setup",
-      "Clear scope & standard testing",
-      "Direct handover & walkthrough",
-    ],
-  },
-  {
-    tier: "Standard",
-    desc: "Suited for connected multi-step automation, multi-section websites, or custom dashboards.",
-    points: [
-      "Connected tools & data sources",
-      "Custom workflow & UI refinements",
-      "Structured QA before launch",
-    ],
-  },
-  {
-    tier: "Custom",
-    desc: "Tailored builds combining web apps, AI assistants, automation pipelines, and data views.",
-    points: [
-      "Architecture scoped to requirements",
-      "API & database integrations",
-      "Optional ongoing support",
-    ],
   },
 ];
 
@@ -289,82 +231,6 @@ export default function ProjectsPage() {
               </div>
             </div>
           ))}
-        </section>
-
-        {/* Starting From Pricing */}
-        <section id="pricing" className="mt-24 border-t border-slate-100 pt-20">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-violet-600">
-              <Sparkles className="h-3.5 w-3.5" />
-              Transparent Starting Rates
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0A192F] sm:text-4xl">
-              Starting From Pricing
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Base starting points for common builds alongside flexible Starter,
-              Standard, and Custom scope tiers.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {startingPrices.map((item) => (
-              <div
-                key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6"
-              >
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Starting From
-                  </p>
-                  <p className="mt-2 text-2xl font-extrabold text-[#0A192F]">
-                    {item.price}
-                  </p>
-                  <h3 className="mt-2 text-sm font-bold text-[#0A192F]">
-                    {item.name}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    {item.summary}
-                  </p>
-                </div>
-                <Link
-                  href="/start-a-project"
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-violet-600"
-                >
-                  Get a Quote <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          {/* Starter / Standard / Custom Tiers */}
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.tier}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-lg font-bold text-[#0A192F]">{pkg.tier}</h3>
-                <p className="mt-2 text-sm text-slate-600">{pkg.desc}</p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
-                  {pkg.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2 text-xs font-medium text-slate-700"
-                    >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-xs leading-relaxed text-slate-600">
-            Final pricing depends on project requirements, integrations, hosting
-            and third-party service costs.
-          </p>
         </section>
       </div>
     </div>

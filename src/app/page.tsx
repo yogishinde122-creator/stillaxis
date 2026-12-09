@@ -95,14 +95,6 @@ const homepageProjectConcepts: Array<{
   },
 ];
 
-const startingFromItems = [
-  { name: "AI Chatbot", price: "₹2,999" },
-  { name: "Business Automation", price: "₹2,499" },
-  { name: "Business Website", price: "₹4,999" },
-  { name: "Power BI Dashboard", price: "₹2,499" },
-  { name: "CRM (In Development)", price: "₹3,999" },
-];
-
 const techStack = [
   "Next.js",
   "React",
@@ -283,7 +275,7 @@ export default function HomePage() {
               href="/projects"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-indigo-300"
             >
-              View All Concepts &amp; Pricing <ArrowRight className="h-4 w-4" />
+              View All Concepts <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -323,60 +315,6 @@ export default function HomePage() {
               </TiltCard>
             ))}
           </div>
-        </FadeIn>
-      </section>
-
-      {/* SECTION 7: STARTING FROM PRICING */}
-      <section className="bg-[#05070D] py-24">
-        <FadeIn className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
-                Transparent Base Estimates
-              </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Starting From Pricing
-              </h2>
-            </div>
-            <Link
-              href="/projects#pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-indigo-300"
-            >
-              See Package Tiers <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {startingFromItems.map((item) => (
-              <TiltCard
-                key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6"
-              >
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                    Starting From
-                  </p>
-                  <p className="mt-2 text-2xl font-extrabold text-white">
-                    {item.price}
-                  </p>
-                  <h3 className="mt-2 text-sm font-bold text-white">
-                    {item.name}
-                  </h3>
-                </div>
-                <Link
-                  href="/start-a-project"
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-sky-300 hover:text-indigo-300"
-                >
-                  Get a Quote <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </TiltCard>
-            ))}
-          </div>
-
-          <p className="mt-6 rounded-xl border border-white/10 bg-white/[0.04]/[0.04] px-5 py-3.5 text-xs text-slate-400">
-            Final pricing depends on project requirements, integrations, hosting
-            and third-party service costs.
-          </p>
         </FadeIn>
       </section>
 
