@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { SpotlightCard } from "@/components/demo/fx";
 
 export const metadata: Metadata = {
   title: `How We Work | ${siteConfig.name}`,
@@ -44,43 +45,41 @@ const steps = [
 
 export default function HowWeWorkPage() {
   return (
-    <div className="bg-white py-20 text-[#0A192F]">
+    <div className="py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-widest text-violet-600">
+          <span className="inline-flex rounded-full border border-indigo-400/30 bg-indigo-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-indigo-200">
             Delivery Process
           </span>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="mt-5 bg-gradient-to-b from-white to-slate-400 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl">
             How We Work
           </h1>
-          <p className="mt-4 text-slate-600">
+          <p className="mt-4 text-slate-300">
             A structured, transparent engineering process with zero guesswork.
           </p>
         </div>
 
-        <div className="mt-14 space-y-6">
-          {steps.map((s) => (
-            <div
-              key={s.step}
-              className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-start sm:p-8"
-            >
-              <span className="text-3xl font-extrabold text-blue-600/30">
-                {s.step}
-              </span>
-              <div>
-                <h2 className="text-xl font-bold">{s.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {s.desc}
-                </p>
+        <div className="relative mt-14">
+          <div className="absolute bottom-4 left-[27px] top-4 w-px bg-gradient-to-b from-sky-400 via-indigo-400 to-fuchsia-400 opacity-40 sm:left-[39px]" />
+          <div className="space-y-6">
+            {steps.map((s) => (
+              <div key={s.step} className="relative flex gap-4 sm:gap-6">
+                <span className="z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-indigo-400/40 bg-[#0b1020] text-sm font-extrabold text-indigo-200 shadow-[0_0_24px_rgba(129,140,248,0.35)] sm:h-20 sm:w-20 sm:text-xl">
+                  {s.step}
+                </span>
+                <SpotlightCard className="flex-1 p-6">
+                  <h2 className="text-lg font-bold text-white sm:text-xl">{s.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.desc}</p>
+                </SpotlightCard>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div className="mt-14">
           <Link
             href="/start-a-project"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-3.5 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-slate-900 transition hover:scale-[1.03]"
           >
             Start Your Project <ArrowRight className="h-4 w-4" />
           </Link>
