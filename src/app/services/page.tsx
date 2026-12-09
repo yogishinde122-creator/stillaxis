@@ -167,7 +167,7 @@ export default function ServicesCataloguePage() {
                   href="/projects"
                   className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-transparent px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-slate-400"
                 >
-                  View Demos &amp; Pricing
+                  View Live Demos
                 </Link>
               </div>
             </div>

@@ -7,7 +7,7 @@ import { CornerDownLeft, Search, Command } from "lucide-react";
 const items = [
   { g: "Pages", t: "Home", h: "/" },
   { g: "Pages", t: "Services", h: "/services" },
-  { g: "Pages", t: "Projects & Pricing", h: "/projects" },
+  { g: "Pages", t: "Projects & Demos", h: "/projects" },
   { g: "Pages", t: "Case Studies", h: "/case-studies" },
   { g: "Pages", t: "How We Work", h: "/how-we-work" },
   { g: "Pages", t: "Industries", h: "/industries" },
